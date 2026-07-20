@@ -85,7 +85,7 @@ class UserCommunityMypostState extends ConsumerState<UserCommunityMypost>
     PostModel? createdPost;
     try {
       createdPost = PostModel(
-        postID: firebaseService.db.collection("posts").doc().id,
+        postID: firebaseService.generateID(),
         authorID: user.jobSeekerID,
         authorName: user.name,
         authorProfilePic: user.profilePic,

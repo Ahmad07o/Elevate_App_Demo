@@ -6,12 +6,11 @@ import 'package:elevate_app/Custom_Widgets/Header/elevate_header.dart';
 import 'package:elevate_app/Custom_Widgets/Test_Fields/custom_Text_Field.dart';
 import 'package:elevate_app/Custom_Widgets/Text/custom_text.dart';
 import 'package:elevate_app/Database/Online_Database/auth_provider.dart';
-import 'package:elevate_app/Navigations/admin_bottom_navigation.dart';
 import 'package:elevate_app/Navigations/company_bottom_navigation.dart';
+
 import 'package:elevate_app/Navigations/job_seeker_bottom_navigation.dart';
 import 'package:elevate_app/Pages/Login_Screens/login_screen.dart';
 import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,7 +29,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
   List<String> roleOptions = ["Job Seeker", "Company"];
   String? selectedRole;
-  bool _waitingForVerification = false;
 
   @override
   void initState() {
@@ -46,43 +44,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
-  }
-
-  Future<void> pollVerification(String userType) async {
-    setState(() => _waitingForVerification = true);
-
-    while (mounted) {
-      await Future.delayed(const Duration(seconds: 3));
-      await FirebaseAuth.instance.currentUser?.reload();
-
-      if (FirebaseAuth.instance.currentUser?.emailVerified == true) {
-        if (!mounted) return;
-        setState(() => _waitingForVerification = false);
-
-        if (userType == 'JobSeeker') {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (_) => JobSeekerBottomNavigation(
-                niche: 'Flutter Developer',
-                experience: '2 Year',
-              ),
-            ),
-          );
-        } else if (userType == 'Company') {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (_) => CompanyBottomNavigation()),
-          );
-        } else if (userType == 'Admin') {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (_) => const AdminBottomNavigation()),
-          );
-        }
-        return;
-      }
-    }
   }
 
   @override
@@ -209,25 +170,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
                       SizedBox(height: 20),
 
-                      if (_waitingForVerification)
-                        const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 10),
-                          child: Row(
-                            children: [
-                              SizedBox(
-                                width: 16,
-                                height: 16,
-                                child: CircularProgressIndicator(
-                                  color: ElevateColor.gray,
-                                  strokeWidth: 2,
-                                ),
-                              ),
-                              SizedBox(width: 10),
-                              Text("Waiting for email verification..."),
-                            ],
-                          ),
-                        ),
-
                       TexxtButton(
                         text: "Resend Email",
                         textSize: 13,
@@ -236,32 +178,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                         textAlign: TextAlign.center,
                         backgroundColor: Colors.white,
                         onTap: () async {
-                          if (emailController.text.trim().isEmpty ||
-                              passwordController.text.trim().isEmpty) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Enter email and password to resend.',
-                                ),
-                              ),
-                            );
-                            return;
-                          }
-                          final success = await ref
-                              .read(authProvider.notifier)
-                              .resendVerificationEmail(
-                                emailController.text.trim(),
-                                passwordController.text.trim(),
-                              );
-                          if (!mounted) return;
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                success
-                                    ? 'Verification email sent.'
-                                    : ref.read(authProvider).errorMessage ??
-                                          'Failed to resend.',
-                              ),
+                            const SnackBar(
+                              content: Text('Verification email sent (mock).'),
                             ),
                           );
                         },
@@ -275,7 +194,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                         textSize: 16,
                         textWeight: FontWeight.w500,
                         borderRadius: 30,
-                        onTap: (authState.isLoading || _waitingForVerification)
+                        onTap: authState.isLoading
                             ? null
                             : () async {
                                 if (nameController.text.trim().isEmpty ||
@@ -308,14 +227,25 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                                 if (!mounted) return;
 
                                 if (success) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text(
-                                        "Verification email sent. Please check your inbox.",
+                                  // Navigate immediately — no email verification in prototype
+                                  if (userType == 'JobSeeker') {
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => JobSeekerBottomNavigation(
+                                          niche: 'Flutter Developer',
+                                          experience: '2 Year',
+                                        ),
                                       ),
-                                    ),
-                                  );
-                                  pollVerification(userType);
+                                    );
+                                  } else {
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => CompanyBottomNavigation(),
+                                      ),
+                                    );
+                                  }
                                 } else {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(

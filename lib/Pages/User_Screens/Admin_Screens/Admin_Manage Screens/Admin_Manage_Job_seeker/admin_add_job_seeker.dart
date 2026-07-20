@@ -6,7 +6,6 @@ import 'package:elevate_app/Custom_Widgets/Test_Fields/custom_Text_Field.dart';
 import 'package:elevate_app/Custom_Widgets/Text/custom_text.dart';
 import 'package:elevate_app/Database/Online_Database/admin_service.dart';
 import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -70,38 +69,16 @@ class _AdminAddJobSeekerState extends State<AdminAddJobSeeker> {
           },
         ),
       );
-    } on FirebaseAuthException catch (e) {
-      setState(() {
-        isLoading = false;
-      });
-
-      String error;
-      switch (e.code) {
-        case "email-already-in-use":
-          error = "Email already exists.";
-          break;
-        case "weak-password":
-          error = "Password is too weak.";
-          break;
-        case "invalid-email":
-          error = "Invalid email address.";
-          break;
-        default:
-          error = e.message ?? "Something went wrong.";
-      }
-
-      showDialog(
-        context: context,
-        builder: (_) => Messagebox(message: error),
-      );
     } catch (e) {
       setState(() {
         isLoading = false;
       });
 
+      String error = e.toString();
+
       showDialog(
         context: context,
-        builder: (_) => Messagebox(message: e.toString()),
+        builder: (_) => Messagebox(message: error),
       );
     }
   }

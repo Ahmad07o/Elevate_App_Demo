@@ -7,7 +7,6 @@ import 'package:elevate_app/Custom_Widgets/Text/custom_text.dart';
 import 'package:elevate_app/Database/Online_Database/admin_service.dart';
 import 'package:elevate_app/Pages/User_Screens/Admin_Screens/Admin_Manage%20Screens/Admin_Manage_Company/admin_manage_company.dart';
 import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class AdminAddCompany extends StatefulWidget {
@@ -64,19 +63,6 @@ class _AdminAddCompanyState extends State<AdminAddCompany> {
               context,
               MaterialPageRoute(builder: (_) => const AdminManageCompany()),
             );
-          },
-        ),
-      );
-    } on FirebaseAuthException catch (e) {
-      setState(() => isLoading = false);
-      showDialog(
-        context: context,
-        builder: (_) => Messagebox(
-          message: switch (e.code) {
-            "email-already-in-use" => "Email already exists.",
-            "weak-password" => "Password is too weak.",
-            "invalid-email" => "Invalid email.",
-            _ => e.message ?? "Something went wrong.",
           },
         ),
       );

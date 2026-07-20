@@ -1,6 +1,6 @@
 import 'package:elevate_app/Custom_Widgets/Buttons/text_button_gradient.dart';
-import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
 import 'package:elevate_app/Custom_Widgets/Text/custom_text.dart';
+
 import 'package:elevate_app/Custom_Widgets/Tiles/user_Comment_tile.dart';
 import 'package:elevate_app/Data_Model_Classes/Firebase_Online_Models/comment_model.dart';
 import 'package:elevate_app/Database/Online_Database/auth_provider.dart';
@@ -77,12 +77,14 @@ class CommunityCommentsState extends ConsumerState<CommunityComments> {
 
     setState(() => isSending = true);
     try {
-      await firebaseService.addComment(
-        widget.postID,
-        me.jobSeekerID,
-        me.name,
-        text,
+      final newComment = CommentModel(
+        commentID: firebaseService.generateID(),
+        postID: widget.postID,
+        authorID: me.jobSeekerID,
+        authorName: me.name,
+        commentText: text,
       );
+      await firebaseService.addComment(newComment);
       commentController.clear();
       await loadComments();
     } catch (e) {

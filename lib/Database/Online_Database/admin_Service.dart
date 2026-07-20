@@ -1,45 +1,29 @@
-// This service allows the admin to create a JobSeeker account
-// without logging out of the admin account.
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
+// admin_Service.dart – Mock implementation (no Firebase)
+// Replaces the secondary Firebase App pattern with direct DummyData mutations.
+
+import 'package:elevate_app/Data_Model_Classes/Firebase_Online_Models/company_model.dart';
+import 'package:elevate_app/Data_Model_Classes/Firebase_Online_Models/job_seeker_model.dart';
+import 'package:elevate_app/data/mock/dummy_data.dart';
+import 'package:uuid/uuid.dart';
 
 class AdminService {
-  final FirebaseFirestore db = FirebaseFirestore.instance;
+  static const _uuid = Uuid();
 
   Future<String> createJobSeeker({
     required String name,
     required String email,
     required String password,
   }) async {
-    FirebaseApp app = await Firebase.initializeApp(
-      name: "SecondaryApp",
-      options: Firebase.app().options,
+    await Future.delayed(const Duration(milliseconds: 600));
+    final uid = _uuid.v4();
+    final seeker = JobSeekerModel(
+      jobSeekerID: uid,
+      name: name,
+      email: email,
+      password: password,
     );
-    FirebaseAuth auth = FirebaseAuth.instanceFor(app: app);
-    try {
-      // Create Authentication account
-      UserCredential user = await auth.createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-      String uid = user.user!.uid;
-
-      // Save JobSeeker data
-      await db.collection('jobSeekers').doc(uid).set({
-        'jobSeekerID': uid,
-        'name': name,
-        'email': email,
-        'password': password,
-      });
-
-      await auth.signOut();
-      await app.delete();
-      return uid;
-    } catch (e) {
-      await app.delete();
-      rethrow;
-    }
+    DummyData.jobSeekers.add(seeker);
+    return uid;
   }
 
   Future<String> createCompany({
@@ -47,33 +31,15 @@ class AdminService {
     required String email,
     required String password,
   }) async {
-    FirebaseApp app = await Firebase.initializeApp(
-      name: "SecondaryApp",
-      options: Firebase.app().options,
+    await Future.delayed(const Duration(milliseconds: 600));
+    final uid = _uuid.v4();
+    final company = CompanyModel(
+      companyID: uid,
+      companyName: companyName,
+      email: email,
+      password: password,
     );
-    FirebaseAuth auth = FirebaseAuth.instanceFor(app: app);
-    try {
-      // Create Authentication account
-      UserCredential user = await auth.createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-      String uid = user.user!.uid;
-
-      // Save Company data
-      await db.collection('companies').doc(uid).set({
-        'companyID': uid,
-        'companyName': companyName,
-        'email': email,
-        'password': password,
-      });
-
-      await auth.signOut();
-      await app.delete();
-      return uid;
-    } catch (e) {
-      await app.delete();
-      rethrow;
-    }
+    DummyData.companies.add(company);
+    return uid;
   }
 }

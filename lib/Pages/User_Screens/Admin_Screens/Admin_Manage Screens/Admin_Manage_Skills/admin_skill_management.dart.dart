@@ -114,14 +114,14 @@ class AdminSkillManagementState extends State<AdminSkillManagement> {
     }
 
     final skill = SkillModel(
-      skillID: firebaseService.db.collection('skills').doc().id,
+      skillID: firebaseService.generateID(),
       skillName: title,
       skillDescription: description,
       skillImage: newSkillImagePath ?? '',
     );
 
     try {
-      await firebaseService.createNewSkill(skill);
+      await firebaseService.saveSkill(skill);
       titleController.clear();
       descriptionController.clear();
       setState(() => newSkillImagePath = null);

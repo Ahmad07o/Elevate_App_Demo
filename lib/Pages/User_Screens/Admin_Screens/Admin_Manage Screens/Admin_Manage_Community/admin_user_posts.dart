@@ -31,19 +31,14 @@ class _AdminUserPostsState extends State<AdminUserPosts> {
     loadPosts();
   }
 
-  // NOTE: firebase_service.dart has no getPostsByAuthor(authorID) helper,
-  // so this queries Firestore directly via firebaseService.db.
+  // NOTE: Now uses getPostsByAuthor from the mock FirebaseService.
   Future<void> loadPosts() async {
     setState(() => isLoading = true);
 
-    final snap = await firebaseService.db
-        .collection('posts')
-        .where('authorID', isEqualTo: widget.jobSeeker.jobSeekerID)
-        .orderBy('createdAt', descending: true)
-        .get();
+    final fetched = await firebaseService.getPostsByAuthor(widget.jobSeeker.jobSeekerID);
 
     setState(() {
-      posts = snap.docs.map((d) => PostModel.fromMap(d.data())).toList();
+      posts = fetched;
       isLoading = false;
     });
   }

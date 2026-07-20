@@ -1,22 +1,19 @@
-import 'package:elevate_app/Custom_Widgets/Message_Box/messageBox.dart';
-import 'package:elevate_app/Navigations/admin_bottom_navigation.dart';
 import 'package:elevate_app/Pages/Login_Screens/login_screen.dart';
-import 'package:elevate_app/Pages/Splash_Screens/mainSplash.dart';
-import 'package:elevate_app/Pages/User_Screens/Admin_Screens/Admin_Manage%20Screens/admin_manage.dart';
 import 'package:flutter/material.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Future.wait([
-    dotenv.load(fileName: ".env"),
-    Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
-  ]);
+  // Load .env (used for AI features). No Firebase init needed.
+  try {
+    await dotenv.load(fileName: ".env");
+  } catch (_) {
+    // .env is optional in the static prototype
+  }
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(

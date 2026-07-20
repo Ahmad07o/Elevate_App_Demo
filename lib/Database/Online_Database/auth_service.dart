@@ -1,97 +1,93 @@
-import 'package:firebase_auth/firebase_auth.dart';
+// auth_service.dart – Mock implementation (no Firebase)
+// Provides the same public interface as the original Firebase Auth-backed service,
+// but all operations succeed immediately using local state.
+
+import 'dart:async';
+
+/// Minimal mock user object that replaces firebase_auth.User
+class MockUser {
+  final String uid;
+  final String email;
+  bool emailVerified;
+
+  MockUser({required this.uid, required this.email, this.emailVerified = true});
+}
 
 class AuthService {
-  final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
+  // ── Singleton so all callers share the same signed-in state ──
+  static final AuthService _instance = AuthService._internal();
+  factory AuthService() => _instance;
+  AuthService._internal();
 
-  User? get currentUser => firebaseAuth.currentUser;
+  MockUser? _currentUser;
+  final _authStateController = StreamController<MockUser?>.broadcast();
 
-  Stream<User?> get authStateChanges => firebaseAuth.authStateChanges();
+  /// Emulates FirebaseAuth.authStateChanges
+  Stream<MockUser?> get authStateChanges => _authStateController.stream;
 
-  Future<User?> signUp(String email, String password) async {
-    final result = await firebaseAuth.createUserWithEmailAndPassword(
-      email: email,
-      password: password,
-    );
-    return result.user;
+  /// The currently signed-in mock user (null if logged out)
+  MockUser? get currentUser => _currentUser;
+
+  // ── Auth methods ─────────────────────────────────────────────
+
+  Future<MockUser?> signUp(String email, String password) async {
+    await Future.delayed(const Duration(milliseconds: 600));
+    final user = MockUser(uid: 'mock_${email.hashCode.abs()}', email: email);
+    _currentUser = user;
+    _authStateController.add(user);
+    return user;
   }
 
-  Future<User?> login(String email, String password) async {
-    final result = await firebaseAuth.signInWithEmailAndPassword(
-      email: email,
-      password: password,
-    );
-    return result.user;
+  Future<MockUser?> login(String email, String password) async {
+    await Future.delayed(const Duration(milliseconds: 600));
+    final user = MockUser(uid: 'mock_${email.hashCode.abs()}', email: email);
+    _currentUser = user;
+    _authStateController.add(user);
+    return user;
   }
 
   Future<void> logout() async {
-    await firebaseAuth.signOut();
-  }
-
-  Future<void> sendPasswordResetEmail(String email) async {
-    await firebaseAuth.sendPasswordResetEmail(email: email);
+    await Future.delayed(const Duration(milliseconds: 200));
+    _currentUser = null;
+    _authStateController.add(null);
   }
 
   Future<void> sendEmailVerification() async {
-    await firebaseAuth.currentUser?.sendEmailVerification();
+    // No-op in mock – verification is skipped
+    await Future.delayed(const Duration(milliseconds: 100));
   }
 
-  bool get isEmailVerified => firebaseAuth.currentUser?.emailVerified ?? false;
-
-  Future<void> reloadUser() async {
-    await firebaseAuth.currentUser?.reload();
+  Future<void> sendPasswordResetEmail(String email) async {
+    await Future.delayed(const Duration(milliseconds: 400));
+    // Always succeeds
   }
 
   Future<void> changePassword({
     required String currentPassword,
     required String newPassword,
   }) async {
-    final user = firebaseAuth.currentUser;
-    if (user == null || user.email == null) {
-      throw FirebaseAuthException(
-        code: 'no-current-user',
-        message: 'No user is logged in.',
-      );
-    }
-    final credential = EmailAuthProvider.credential(
-      email: user.email!,
-      password: currentPassword,
-    );
-    await user.reauthenticateWithCredential(credential);
-    await user.updatePassword(newPassword);
+    await Future.delayed(const Duration(milliseconds: 400));
+    // Always succeeds
+  }
+
+  Future<void> deleteAccount(String currentPassword) async {
+    await Future.delayed(const Duration(milliseconds: 400));
+    _currentUser = null;
+    _authStateController.add(null);
   }
 
   Future<void> updateEmail({
     required String currentPassword,
     required String newEmail,
   }) async {
-    final user = firebaseAuth.currentUser;
-    if (user == null || user.email == null) {
-      throw FirebaseAuthException(
-        code: 'no-current-user',
-        message: 'No user is logged in.',
-      );
+    await Future.delayed(const Duration(milliseconds: 400));
+    if (_currentUser != null) {
+      _currentUser = MockUser(uid: _currentUser!.uid, email: newEmail);
+      _authStateController.add(_currentUser);
     }
-    final credential = EmailAuthProvider.credential(
-      email: user.email!,
-      password: currentPassword,
-    );
-    await user.reauthenticateWithCredential(credential);
-    await user.verifyBeforeUpdateEmail(newEmail);
   }
 
-  Future<void> deleteAccount(String currentPassword) async {
-    final user = firebaseAuth.currentUser;
-    if (user == null || user.email == null) {
-      throw FirebaseAuthException(
-        code: 'no-current-user',
-        message: 'No user is logged in.',
-      );
-    }
-    final credential = EmailAuthProvider.credential(
-      email: user.email!,
-      password: currentPassword,
-    );
-    await user.reauthenticateWithCredential(credential);
-    await user.delete();
+  void dispose() {
+    _authStateController.close();
   }
 }

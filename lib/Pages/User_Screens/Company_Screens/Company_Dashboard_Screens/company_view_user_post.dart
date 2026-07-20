@@ -1,8 +1,8 @@
 import 'package:elevate_app/Custom_Widgets/Search_Bar/custom_search_bar.dart';
 import 'package:elevate_app/Custom_Widgets/Text/icon_text.dart';
 import 'package:elevate_app/Custom_Widgets/Tiles/user_Comment_tile.dart';
-import 'package:elevate_app/Custom_Widgets/User_Widgets/user_comments.dart';
 import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
+
 import 'package:flutter/material.dart';
 
 class CompanyViewUserPost extends StatefulWidget {
