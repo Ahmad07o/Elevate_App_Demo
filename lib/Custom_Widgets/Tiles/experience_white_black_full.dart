@@ -51,40 +51,44 @@ class ExperienceWhiteBlackFull extends StatelessWidget {
     return Row(
       children: [
         // First Section
-        Container(
-          height: tileHeight,
-          width: firstContainerWidth,
-          padding: EdgeInsets.only(left: 16),
-          decoration: BoxDecoration(
-            color: ElevateColor.white,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(18),
-              bottomLeft: Radius.circular(18),
+        Expanded(
+          child: Container(
+            height: tileHeight,
+            padding: EdgeInsets.only(left: 16),
+            decoration: BoxDecoration(
+              color: ElevateColor.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(18),
+                bottomLeft: Radius.circular(18),
+              ),
             ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                UserDescriptionShort(
-                  imageURL: imageURL,
-                  name: name,
-                  shortDescription: shortDescription,
-                ),
-                SizedBox(height: 10),
-                CustomTextBox(
-                  text: experience,
-                  backgroundColor: const Color.fromARGB(92, 196, 196, 196),
-                  borderRadius: 50,
-                  textColor: const Color.fromARGB(255, 61, 61, 61),
-                  borderWidth: 0.8,
-                  borderColor: const Color.fromARGB(255, 190, 190, 190),
-                  width: experienceBoxWidth,
-                  textSize: 10,
-                  height: 30,
-                ),
-              ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  UserDescriptionShort(
+                    imageURL: imageURL,
+                    name: name,
+                    shortDescription: shortDescription,
+                  ),
+                  SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 16.0),
+                    child: CustomTextBox(
+                      text: experience,
+                      backgroundColor: const Color.fromARGB(92, 196, 196, 196),
+                      borderRadius: 50,
+                      textColor: const Color.fromARGB(255, 61, 61, 61),
+                      borderWidth: 0.8,
+                      borderColor: const Color.fromARGB(255, 190, 190, 190),
+                      width: double.infinity,
+                      textSize: 10,
+                      height: 30,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
