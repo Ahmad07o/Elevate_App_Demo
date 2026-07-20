@@ -1,9 +1,9 @@
+import 'package:elevate_app/Custom_Widgets/Header/elevate_header.dart';
 import 'package:elevate_app/Custom_Widgets/Search_Bar/custom_search_bar.dart';
 import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
 import 'package:elevate_app/Custom_Widgets/Text/icon_text.dart';
 import 'package:elevate_app/Custom_Widgets/Tiles/user_Comment_tile.dart';
 import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
-
 import 'package:flutter/material.dart';
 
 class CompanyViewUserPost extends StatefulWidget {
@@ -25,34 +25,23 @@ class _CompanyViewUserProfileState extends State<CompanyViewUserPost> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.only(bottom: 20.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TexxtButton(
-              text: "Back",
-              width: 120,
-              height: 50,
-              textSize: 12,
-              textWeight: FontWeight.w500,
-              textColor: const Color.fromARGB(255, 255, 255, 255),
-              backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-              borderColor: const Color(0xFF8B8B8B),
-              borderRadius: 80,
-              borderWidth: 1,
-              onTap: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-      ),
-
+      resizeToAvoidBottomInset: false,
       backgroundColor: ElevateColor.white,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 60, horizontal: 30),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+      body: Column(
+        children: [
+          ElevateHeader(
+            title: "Candidate Posts",
+            subTitle: "View employee's activity",
+            titleSize: 25,
+            subtitleSize: 14,
+            showBackButton: true,
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
             IconText(
               text: "Candidate Post's",
               iconData: Icons.people_alt_outlined,
@@ -65,41 +54,54 @@ class _CompanyViewUserProfileState extends State<CompanyViewUserPost> {
               iconData: Icons.search,
               iconColor: const Color(0xFF1C1C3A),
               controller: searchPostController,
-              width: 350,
+              width: double.infinity,
               height: 50,
               textSize: 15,
               backgroundColor: const Color.fromARGB(255, 241, 241, 241),
-              onTap: () {},
+              onChanged: (val) {
+                setState(() {});
+              },
             ),
             SizedBox(height: 10),
             Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    UserCommentTile(
-                      title: "This is what i learned in my recent course",
-                      text:
-                          "The whole secret of existence lies in the pursuit of meaning, purpose, and connection. It is a delicate dance between self-discovery, compassion for others, and embracing the ever-unfolding mysteries of life. Finding harmony in the ebb and flow of experiences, we unlock the profound beauty that resides within our shared journey.",
-                      imageURL:
-                          "lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg",
-                      name: "Muhaamad Ahtisham",
-                      shortDescription: "Flutter Developer",
+              child: searchPostController.text.isNotEmpty
+                  ? Center(
+                      child: Text(
+                        "No posts found for '${searchPostController.text}'",
+                        style: TextStyle(color: ElevateColor.gray),
+                      ),
+                    )
+                  : SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          UserCommentTile(
+                            title: "This is what i learned in my recent course",
+                            text:
+                                "The whole secret of existence lies in the pursuit of meaning, purpose, and connection. It is a delicate dance between self-discovery, compassion for others, and embracing the ever-unfolding mysteries of life. Finding harmony in the ebb and flow of experiences, we unlock the profound beauty that resides within our shared journey.",
+                            imageURL:
+                                "lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg",
+                            name: "Muhaamad Ahtisham",
+                            shortDescription: "Flutter Developer",
+                          ),
+                          SizedBox(height: 15), // Added padding between posts
+                          UserCommentTile(
+                            title: "This is what i learned in my recent course",
+                            text:
+                                "The whole secret of existence lies in the pursuit of meaning, purpose, and connection. It is a delicate dance between self-discovery, compassion for others, and embracing the ever-unfolding mysteries of life. Finding harmony in the ebb and flow of experiences, we unlock the profound beauty that resides within our shared journey.",
+                            imageURL:
+                                "lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg",
+                            name: "Muhaamad Ahtisham",
+                            shortDescription: "Flutter Developer",
+                          ),
+                        ],
+                      ),
                     ),
-                    UserCommentTile(
-                      title: "This is what i learned in my recent course",
-                      text:
-                          "The whole secret of existence lies in the pursuit of meaning, purpose, and connection. It is a delicate dance between self-discovery, compassion for others, and embracing the ever-unfolding mysteries of life. Finding harmony in the ebb and flow of experiences, we unlock the profound beauty that resides within our shared journey.",
-                      imageURL:
-                          "lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg",
-                      name: "Muhaamad Ahtisham",
-                      shortDescription: "Flutter Developer",
-                    ),
-                  ],
-                ),
+            ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

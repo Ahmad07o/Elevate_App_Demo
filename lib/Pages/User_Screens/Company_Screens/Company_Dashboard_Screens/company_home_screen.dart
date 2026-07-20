@@ -9,21 +9,57 @@ import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-class CompanyHomeScreen extends StatelessWidget {
+class CompanyHomeScreen extends StatefulWidget {
   const CompanyHomeScreen({super.key});
 
-  static const List<String> _employeeNames = [
-    'Ahtisham',
-    'Ahtisham',
-    'Ahtisham',
-    'Ahtisham',
+  @override
+  State<CompanyHomeScreen> createState() => _CompanyHomeScreenState();
+}
+
+class _CompanyHomeScreenState extends State<CompanyHomeScreen> {
+  static const List<Map<String, String>> _allEmployees = [
+    {
+      'name': 'Ahtisham',
+      'role': 'Backend Developer',
+      'image': 'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
+    },
+    {
+      'name': 'Ali',
+      'role': 'Flutter Developer',
+      'image': 'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
+    },
+    {
+      'name': 'Zain',
+      'role': 'UI/UX Designer',
+      'image': 'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
+    },
+    {
+      'name': 'Hamza',
+      'role': 'Frontend Developer',
+      'image': 'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
+    },
+    {
+      'name': 'Omar',
+      'role': 'Project Manager',
+      'image': 'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
+    },
   ];
+
+  String _searchQuery = '';
 
   @override
   Widget build(BuildContext context) {
+    final filteredEmployees = _allEmployees
+        .where(
+          (emp) =>
+              emp['name']!.toLowerCase().contains(_searchQuery.toLowerCase()),
+        )
+        .toList();
+
     return Scaffold(
       extendBodyBehindAppBar: true,
       backgroundColor: const Color.fromARGB(255, 241, 241, 241),
+      resizeToAvoidBottomInset: false,
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
         child: Column(
@@ -31,7 +67,7 @@ class CompanyHomeScreen extends StatelessWidget {
             ElevateHeader(
               title: "Dashboard",
               subTitle: "Manage Employees in one place",
-              showBackButton: true,
+
               titleSize: 25,
               subtitleSize: 14,
             ),
@@ -52,6 +88,11 @@ class CompanyHomeScreen extends StatelessWidget {
                             backgroundColor: ElevateColor.white,
                             height: 50,
                             textSize: 15,
+                            onChanged: (val) {
+                              setState(() {
+                                _searchQuery = val;
+                              });
+                            },
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -63,7 +104,8 @@ class CompanyHomeScreen extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => ComapanyEmployeeRequest(),
+                                builder: (context) =>
+                                    const ComapanyEmployeeRequest(),
                               ),
                             );
                           },
@@ -81,39 +123,50 @@ class CompanyHomeScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Expanded(
-                      child: ListView.separated(
-                        padding: EdgeInsets.zero,
-                        itemCount: _employeeNames.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 12),
-                        itemBuilder: (context, index) {
-                          return ShortDescriptionRoundCircleIconTile(
-                            height: 80,
-                            width: double.infinity,
-                            backgroundColor: ElevateColor.white,
-                            borderRadius: 12,
-                            imageURL:
-                                'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
-                            name: _employeeNames[index],
-                            shortDescription: 'Software Engineer',
-                            iconData: Icons.arrow_forward,
-                            iconSize: 24,
-                            iconColor: Colors.white,
-                            circleSize: 50,
-                            circleColor: ElevateColor.lightgray,
-                            borderWidth: 2,
-                            borderColor: ElevateColor.lightgray,
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      CompanyViewEmployeeProfile(),
-                                ),
-                              );
-                            },
-                          );
-                        },
-                      ),
+                      child: filteredEmployees.isEmpty
+                          ? Center(
+                              child: CustomText(
+                                text: "No employees found.",
+                                fontSize: 16,
+                                color: ElevateColor.gray,
+                              ),
+                            )
+                          : ListView.separated(
+                              padding: EdgeInsets.zero,
+                              itemCount: filteredEmployees.length,
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(height: 12),
+                              itemBuilder: (context, index) {
+                                final emp = filteredEmployees[index];
+                                return ShortDescriptionRoundCircleIconTile(
+                                  height: 80,
+                                  width: double.infinity,
+                                  backgroundColor: ElevateColor.white,
+                                  borderRadius: 12,
+                                  imageURL: emp['image']!,
+                                  name: emp['name']!,
+                                  shortDescription: emp['role']!,
+                                  iconData: Icons.arrow_forward,
+                                  iconSize: 24,
+                                  iconColor: Colors.white,
+                                  circleSize: 50,
+                                  circleColor: ElevateColor.lightgray,
+                                  borderWidth: 2,
+                                  borderColor: ElevateColor.lightgray,
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            CompanyViewEmployeeProfile(
+                                              employeeName: emp['name']!,
+                                            ),
+                                      ),
+                                    );
+                                  },
+                                );
+                              },
+                            ),
                     ),
                   ],
                 ),

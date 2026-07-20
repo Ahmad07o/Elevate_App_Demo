@@ -90,8 +90,18 @@ import 'package:flutter/services.dart';
                                 ├── SizedBox (height: 15)
                                 └── UserWork */
 
-class CompanyViewEmployeeProfile extends StatelessWidget {
-  const CompanyViewEmployeeProfile({super.key});
+class CompanyViewEmployeeProfile extends StatefulWidget {
+  final String employeeName;
+  const CompanyViewEmployeeProfile({super.key, required this.employeeName});
+
+  @override
+  State<CompanyViewEmployeeProfile> createState() =>
+      _CompanyViewEmployeeProfileState();
+}
+
+class _CompanyViewEmployeeProfileState
+    extends State<CompanyViewEmployeeProfile> {
+  bool isFollowing = true;
 
   @override
   Widget build(BuildContext context) {
@@ -121,7 +131,7 @@ class CompanyViewEmployeeProfile extends StatelessWidget {
                   child: UserDescription(
                     imageURL:
                         'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
-                    name: "Muhammad Ahtisham",
+                    name: widget.employeeName,
                     shortDescription: "Backend Developer",
                     skills: 10,
                     followers: 238,
@@ -139,29 +149,32 @@ class CompanyViewEmployeeProfile extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          TextButtonGradient(
-                            text: "Follow",
-                            height: 40,
-                            width: 160,
-                            textSize: 14,
-                            textWeight: FontWeight.w400,
-                            borderRadius: 50,
-                            onTap: null,
+                          Expanded(
+                            child: TextButtonGradient(
+                              text: isFollowing ? "Unfollow" : "Follow",
+                              height: 50,
+                              textSize: 14,
+                              textWeight: FontWeight.w400,
+                              borderRadius: 50,
+                              onTap: () {
+                                setState(() {
+                                  isFollowing = !isFollowing;
+                                });
+                              },
+                            ),
                           ),
-                          SizedBox(width: 20),
+                          SizedBox(width: 15),
                           Expanded(
                             child: TexxtButton(
                               text: "Message",
-                              height: 40,
-                              width: 80,
+                              height: 50,
                               textSize: 14,
-                              textColor: ElevateColor.gray,
-                              textWeight: FontWeight.w400,
+                              textColor: Colors.black,
+                              textWeight: FontWeight.w500,
                               borderRadius: 50,
                               backgroundColor: Colors.transparent,
-                              borderColor: ElevateColor.gray,
+                              borderColor: Colors.black,
                               borderWidth: 1,
-
                               onTap: () {
                                 Navigator.push(
                                   context,
@@ -178,8 +191,8 @@ class CompanyViewEmployeeProfile extends StatelessWidget {
                       SizedBox(height: 20),
                       TexxtButton(
                         text: "Remove Employee",
-                        height: 40,
-                        width: 350,
+                        height: 50,
+                        width: double.infinity,
                         textSize: 14,
                         textColor: ElevateColor.gray,
                         textWeight: FontWeight.w400,
@@ -187,7 +200,16 @@ class CompanyViewEmployeeProfile extends StatelessWidget {
                         backgroundColor: Colors.transparent,
                         borderColor: ElevateColor.gray,
                         borderWidth: 1,
-                        onTap: null,
+                        onTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                '${widget.employeeName} has been removed from working employees.',
+                              ),
+                            ),
+                          );
+                          Navigator.pop(context);
+                        },
                       ),
                       SizedBox(height: 30),
                       CustomText(
@@ -356,8 +378,9 @@ class CompanyViewEmployeeProfile extends StatelessWidget {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) =>
-                                  const CompanyPortfolioCheck(),
+                              builder: (context) => CompanyPortfolioCheck(
+                                userName: widget.employeeName,
+                              ),
                             ),
                           );
                         },

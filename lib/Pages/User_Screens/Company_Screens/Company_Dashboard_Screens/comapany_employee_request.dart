@@ -1,42 +1,39 @@
+import 'package:elevate_app/Custom_Widgets/Header/elevate_header.dart';
 import 'package:elevate_app/Custom_Widgets/Search_Bar/custom_search_bar.dart';
 import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
+import 'package:elevate_app/Custom_Widgets/Text/custom_text.dart';
 import 'package:elevate_app/Custom_Widgets/Text/icon_text.dart';
 import 'package:elevate_app/Custom_Widgets/Tiles/employee_request_tile.dart';
 import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
 import 'package:flutter/material.dart';
 
-class ComapanyEmployeeRequest extends StatelessWidget {
+class ComapanyEmployeeRequest extends StatefulWidget {
   const ComapanyEmployeeRequest({super.key});
+
+  @override
+  State<ComapanyEmployeeRequest> createState() => _ComapanyEmployeeRequestState();
+}
+
+class _ComapanyEmployeeRequestState extends State<ComapanyEmployeeRequest> {
+  bool showRequest = true;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.only(bottom: 20.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TexxtButton(
-              text: "Back",
-              width: 120,
-              height: 50,
-              textSize: 12,
-              textWeight: FontWeight.w500,
-              textColor: const Color.fromARGB(255, 255, 255, 255),
-              backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-              borderColor: const Color(0xFF8B8B8B),
-              borderRadius: 80,
-              borderWidth: 1,
-              onTap: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-      ),
-
+      resizeToAvoidBottomInset: false,
       backgroundColor: const Color.fromARGB(255, 243, 243, 243),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 50),
+      body: Column(
+        children: [
+          ElevateHeader(
+            title: "Employee Requests",
+            subTitle: "Manage your team",
+            titleSize: 25,
+            subtitleSize: 14,
+            showBackButton: true,
+          ),
+          Expanded(
+          child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -51,7 +48,7 @@ class ComapanyEmployeeRequest extends StatelessWidget {
               CustomSearchBar(
                 hintText: "Muhammad Ahtisham",
                 backgroundColor: ElevateColor.white,
-                width: 330,
+                width: double.infinity,
                 height: 50,
                 textSize: 15,
               ),
@@ -60,18 +57,44 @@ class ComapanyEmployeeRequest extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      EmployeeRequestTile(
-                        height: 120,
-                        width: 330,
-                        backgroundColor: ElevateColor.white,
-                        borderRadius: 20,
-                        imageURL:
-                            'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
-                        name: 'Muhammad Ahtisham',
-                        shortDescription: 'Software Engineer',
-                        acceptonTap: null,
-                        rejectonTap: null,
-                      ),
+                      if (showRequest)
+                        EmployeeRequestTile(
+                          height: 120,
+                          width: double.infinity,
+                          backgroundColor: ElevateColor.white,
+                          borderRadius: 20,
+                          imageURL:
+                              'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
+                          name: 'Muhammad Ahtisham',
+                          shortDescription: 'Software Engineer',
+                          acceptonTap: () {
+                            setState(() {
+                              showRequest = false;
+                            });
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Request Accepted!')),
+                            );
+                          },
+                          rejectonTap: () {
+                            setState(() {
+                              showRequest = false;
+                            });
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Request Rejected!')),
+                            );
+                          },
+                        ),
+                      if (!showRequest)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 50.0),
+                          child: Center(
+                            child: CustomText(
+                              text: "No more requests.",
+                              fontSize: 16,
+                              color: ElevateColor.gray,
+                            ),
+                          ),
+                        ),
                       SizedBox(height: 5),
                     ],
                   ),
@@ -79,7 +102,9 @@ class ComapanyEmployeeRequest extends StatelessWidget {
               ),
             ],
           ),
-        ),
+          ),
+          ),
+        ],
       ),
     );
   }

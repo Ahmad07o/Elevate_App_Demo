@@ -1,11 +1,11 @@
 import 'package:elevate_app/Custom_Widgets/Header/elevate_header.dart';
-import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
 import 'package:elevate_app/Custom_Widgets/Tiles/PortfolioCard.dart';
 import 'package:elevate_app/Pages/User_Screens/Company_Screens/Company_Dashboard_Screens/company_portfolio_check_des.dart';
 import 'package:flutter/material.dart';
 
 class CompanyPortfolioCheck extends StatefulWidget {
-  const CompanyPortfolioCheck({super.key});
+  final String? userName;
+  const CompanyPortfolioCheck({super.key, this.userName});
 
   @override
   State<CompanyPortfolioCheck> createState() => _CompanyPortfolioCheckState();
@@ -98,7 +98,9 @@ class _CompanyPortfolioCheckState extends State<CompanyPortfolioCheck> {
             Stack(
               children: [
                 ElevateHeader(
-                  title: "MOIZ PORTFOLIO",
+                  title: widget.userName != null 
+                      ? "${widget.userName!.toUpperCase()} PORTFOLIO" 
+                      : "PORTFOLIO",
                   subTitle: "Showcasing your proven technical abilities",
                   titleSize: 25,
                   subtitleSize: 15,

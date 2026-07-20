@@ -1,5 +1,5 @@
+import 'package:elevate_app/Custom_Widgets/Header/elevate_header.dart';
 import 'package:elevate_app/Custom_Widgets/Search_Bar/custom_search_bar.dart';
-import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
 import 'package:elevate_app/Custom_Widgets/Text/icon_text.dart';
 import 'package:elevate_app/Custom_Widgets/Tiles/job_black_tile.dart';
 import 'package:elevate_app/Custom_Widgets/Tiles/experience_white_black_full.dart';
@@ -12,43 +12,30 @@ class ShowAppliedCandidatesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
     final horizontalPadding = 20.0;
-    final contentWidth = screenWidth - (horizontalPadding * 2);
+    final contentWidth = MediaQuery.of(context).size.width - (horizontalPadding * 2);
 
     return Scaffold(
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.only(bottom: 20.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TexxtButton(
-              text: "Back",
-              width: 120,
-              height: 50,
-              textSize: 12,
-              textWeight: FontWeight.w500,
-              textColor: const Color.fromARGB(255, 255, 255, 255),
-              backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-              borderColor: const Color(0xFF8B8B8B),
-              borderRadius: 80,
-              borderWidth: 1,
-              onTap: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-      ),
-
+      resizeToAvoidBottomInset: false,
       backgroundColor: const Color.fromARGB(255, 243, 243, 243),
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            vertical: 20,
-            horizontal: horizontalPadding,
+      body: Column(
+        children: [
+          ElevateHeader(
+            title: "Applied Candidates",
+            subTitle: "Review job applications",
+            titleSize: 25,
+            subtitleSize: 14,
+            showBackButton: true,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                vertical: 20,
+                horizontal: horizontalPadding,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
               JobBlackTile(
                 title: "UI/UX Designer",
                 company: "Microsoft",
@@ -103,9 +90,11 @@ class ShowAppliedCandidatesScreen extends StatelessWidget {
                   },
                 ),
               ),
-            ],
+                ],
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

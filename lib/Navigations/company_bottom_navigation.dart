@@ -41,7 +41,7 @@ class _CompanyBottomNavigationState extends State<CompanyBottomNavigation> {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       body: IndexedStack(index: currentIndex, children: screens),
       bottomNavigationBar: isKeyboardOpen
           ? null
