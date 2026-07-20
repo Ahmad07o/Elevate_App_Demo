@@ -64,32 +64,12 @@ class PortfolioUpdateScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            Stack(
-              children: [
-                ElevateHeader(
-                  title: "Ecommerce",
-                  subTitle: "MObile Application",
-                  titleSize: 40,
-                  subtitleSize: 25,
-                ),
-                Positioned(
-                  top: 170,
-                  right: 120,
-                  child: TexxtButton(
-                    text: "Back",
-                    width: 120,
-                    height: 50,
-                    textSize: 12,
-                    textWeight: FontWeight.w500,
-                    textColor: const Color.fromARGB(255, 255, 255, 255),
-                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-                    borderColor: const Color(0xFF8B8B8B),
-                    borderRadius: 80,
-                    borderWidth: 1,
-                    onTap: () => Navigator.pop(context),
-                  ),
-                ),
-              ],
+            ElevateHeader(
+              title: "Ecommerce",
+              subTitle: "MObile Application",
+              titleSize: 40,
+              subtitleSize: 25,
+              showBackButton: true,
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -339,12 +319,12 @@ class PortfolioUpdateScreen extends StatelessWidget {
                         height: 40,
                         text: "UPDATE",
                         onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => PorfolioScreen(),
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text("Project Updated Successfully!"),
                             ),
                           );
+                          Navigator.pop(context);
                         },
                       ),
 

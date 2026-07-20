@@ -113,21 +113,11 @@ final String? endDate;
           ),
           SizedBox(width: 5),
           // Status text
-          Container(
-            width: borderWidth.toDouble(),
-            height: borderHeight.toDouble(),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(borderRadius),
-              border: Border.all(color: borderColor),
-            ),
-            child: Center(
-              child: CustomText(
-                text: endDate == null ? "Current Job" : "$startDate - $endDate",
-                fontSize: statusTextSize,
-                color: statusTextColor,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+          CustomText(
+            text: endDate == null ? "Current Job" : "$startDate - $endDate",
+            fontSize: statusTextSize,
+            color: statusTextColor,
+            fontWeight: FontWeight.w500,
           ),
         ],
       ),

@@ -57,6 +57,7 @@ class UserDescriptionShort extends StatelessWidget {
                 color: ElevateColor.black,
                 fontWeight: FontWeight.normal,
                 textAlign: TextAlign.left,
+                overflow: TextOverflow.ellipsis,
               ),
             ],
           ),

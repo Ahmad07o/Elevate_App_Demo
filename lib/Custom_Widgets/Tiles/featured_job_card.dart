@@ -92,7 +92,9 @@ class FeaturedJobCard extends StatelessWidget {
               ),
             ],
           ),
+
           const SizedBox(height: 14),
+
           CustomText(
             text: description,
             fontSize: 9,
@@ -102,23 +104,68 @@ class FeaturedJobCard extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
+
           const SizedBox(height: 10),
-          const Divider(
-            color: Color(0xFF565656),
-            thickness: 0.7,
-            height: 1,
-          ),
+
+          const Divider(color: Color(0xFF565656), thickness: 0.7, height: 1),
+
           const SizedBox(height: 10),
-          Row(
-            children: [
-              _chip(jobMode),
-              const SizedBox(width: 8),
-              _chip(jobType),
-              const SizedBox(width: 8),
-              _chip(salary),
-            ],
+
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                CustomTextBox(
+                  text: jobMode,
+                  textSize: 9,
+                  textColor: const Color(0xFFCBCBCB),
+                  textWeight: FontWeight.w500,
+                  height: 23,
+                  paddingLeft: 12,
+                  paddingRight: 12,
+                  backgroundColor: const Color(0x00111111),
+                  borderColor: const Color(0xFF5E5E5E),
+                  borderWidth: 0.8,
+                  borderRadius: 18,
+                ),
+
+                const SizedBox(width: 8),
+
+                CustomTextBox(
+                  text: jobType,
+                  textSize: 9,
+                  textColor: const Color(0xFFCBCBCB),
+                  textWeight: FontWeight.w500,
+                  height: 23,
+                  paddingLeft: 12,
+                  paddingRight: 12,
+                  backgroundColor: const Color(0x00111111),
+                  borderColor: const Color(0xFF5E5E5E),
+                  borderWidth: 0.8,
+                  borderRadius: 18,
+                ),
+
+                const SizedBox(width: 8),
+
+                CustomTextBox(
+                  text: salary,
+                  textSize: 9,
+                  textColor: const Color(0xFFCBCBCB),
+                  textWeight: FontWeight.w500,
+                  height: 23,
+                  paddingLeft: 12,
+                  paddingRight: 12,
+                  backgroundColor: const Color(0x00111111),
+                  borderColor: const Color(0xFF5E5E5E),
+                  borderWidth: 0.8,
+                  borderRadius: 18,
+                ),
+              ],
+            ),
           ),
+
           const SizedBox(height: 12),
+
           SizedBox(
             width: double.infinity,
             height: 30,
@@ -142,22 +189,6 @@ class FeaturedJobCard extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _chip(String text) {
-    return CustomTextBox(
-      text: text,
-      textSize: 9,
-      textColor: const Color(0xFFCBCBCB),
-      textWeight: FontWeight.w500,
-      height: 23,
-      paddingLeft: 12,
-      paddingRight: 12,
-      backgroundColor: const Color(0x00111111),
-      borderColor: const Color(0xFF5E5E5E),
-      borderWidth: 0.8,
-      borderRadius: 18,
     );
   }
 }

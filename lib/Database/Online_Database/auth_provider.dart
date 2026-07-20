@@ -101,11 +101,7 @@ class AuthNotifier extends ChangeNotifier {
     }
   }
 
-  // ── Login ─────────────────────────────────────────────────────
-  // In the mock, login resolves based on which dummy credentials match.
-  // The UI passes email+password; we look them up in DummyData.
-  // Fallback: if no exact match, we log in as the default job seeker.
-  Future<bool> login(String email, String password) async {
+  Future<bool> login(String email, String password, {String? selectedRole}) async {
     isLoading = true;
     errorMessage = null;
     successMessage = null;
@@ -113,11 +109,21 @@ class AuthNotifier extends ChangeNotifier {
 
     await Future.delayed(const Duration(milliseconds: 800));
 
+    // Map selectedRole to database format
+    String? targetUserType;
+    if (selectedRole == "Job Seeker") {
+      targetUserType = "JobSeeker";
+    } else if (selectedRole == "Company") {
+      targetUserType = "Company";
+    } else if (selectedRole == "Admin") {
+      targetUserType = "Admin";
+    }
+
     // 1. Check admin
     final matchAdmin = DummyData.admins.where(
       (a) => a.email == email && a.password == password,
     );
-    if (matchAdmin.isNotEmpty) {
+    if (matchAdmin.isNotEmpty && (targetUserType == null || targetUserType == 'Admin')) {
       admin = matchAdmin.first;
       userType = 'Admin';
       MockSession.currentUserID = admin!.adminID;
@@ -132,7 +138,7 @@ class AuthNotifier extends ChangeNotifier {
     final matchCompany = DummyData.companies.where(
       (c) => c.email == email && c.password == password,
     );
-    if (matchCompany.isNotEmpty) {
+    if (matchCompany.isNotEmpty && (targetUserType == null || targetUserType == 'Company')) {
       company = matchCompany.first;
       userType = 'Company';
       MockSession.currentUserID = company!.companyID;
@@ -147,7 +153,7 @@ class AuthNotifier extends ChangeNotifier {
     final matchSeeker = DummyData.jobSeekers.where(
       (s) => s.email == email && s.password == password,
     );
-    if (matchSeeker.isNotEmpty) {
+    if (matchSeeker.isNotEmpty && (targetUserType == null || targetUserType == 'JobSeeker')) {
       jobSeeker = matchSeeker.first;
       userType = 'JobSeeker';
       MockSession.currentUserID = jobSeeker!.jobSeekerID;
@@ -158,11 +164,24 @@ class AuthNotifier extends ChangeNotifier {
       return true;
     }
 
-    // 4. Fallback – accept any credentials and log in as default job seeker
-    jobSeeker = DummyData.jobSeekers.first;
-    userType = 'JobSeeker';
-    MockSession.currentUserID = jobSeeker!.jobSeekerID;
-    MockSession.currentUserType = 'JobSeeker';
+    // 4. Fallback – check targetUserType first
+    if (targetUserType == 'Admin') {
+      admin = DummyData.admins.first;
+      userType = 'Admin';
+      MockSession.currentUserID = admin!.adminID;
+      MockSession.currentUserType = 'Admin';
+    } else if (targetUserType == 'Company') {
+      company = DummyData.companies.first;
+      userType = 'Company';
+      MockSession.currentUserID = company!.companyID;
+      MockSession.currentUserType = 'Company';
+    } else {
+      jobSeeker = DummyData.jobSeekers.first;
+      userType = 'JobSeeker';
+      MockSession.currentUserID = jobSeeker!.jobSeekerID;
+      MockSession.currentUserType = 'JobSeeker';
+    }
+
     successMessage = 'Welcome back!';
     isLoading = false;
     notifyListeners();

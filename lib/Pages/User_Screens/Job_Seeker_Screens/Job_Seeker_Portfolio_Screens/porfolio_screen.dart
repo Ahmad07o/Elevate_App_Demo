@@ -48,8 +48,10 @@ class _PorfolioScreenState extends State<PorfolioScreen> {
           Stack(
             children: [
               const ElevateHeader(
-                title: "MOIZ PORTFOLIO",
-                subTitle: "Showcasing your proven technical abilities",
+                title: "MY PORTFOLIO",
+                subTitle: "Proven technical abilities",
+                titleSize: 25,
+                subtitleSize: 15,
               ),
 
               Padding(

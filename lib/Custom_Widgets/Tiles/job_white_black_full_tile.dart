@@ -92,6 +92,7 @@ class JobWhiteBlackFullTile extends StatelessWidget {
                 fontWeight: titleFontWeight,
                 lineHeight: 0.8,
                 textAlign: TextAlign.left,
+                overflow: TextOverflow.ellipsis,
               ),
               SizedBox(height: spaceBetweenTitleSubtitle),
               CustomText(
@@ -101,6 +102,7 @@ class JobWhiteBlackFullTile extends StatelessWidget {
                 fontWeight: subtitleFontWeight,
                 lineHeight: 0.8,
                 textAlign: TextAlign.left,
+                overflow: TextOverflow.ellipsis,
               ),
               SizedBox(height: spaceBetweenSubtitleBlocks),
               Row(

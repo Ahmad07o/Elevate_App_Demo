@@ -64,32 +64,12 @@ class _AdminUserCommentsState extends State<AdminUserComments> {
         value: SystemUiOverlayStyle.light,
         child: Column(
           children: [
-            Stack(
-              children: [
-                ElevateHeader(
-                  title: "${widget.authorName}'s",
-                  subTitle: "Comments",
-                  titleSize: 28,
-                  subtitleSize: 20,
-                ),
-                Positioned(
-                  top: 170,
-                  right: 120,
-                  child: TexxtButton(
-                    text: "Back",
-                    width: 120,
-                    height: 50,
-                    textSize: 12,
-                    textWeight: FontWeight.w500,
-                    textColor: const Color.fromARGB(255, 255, 255, 255),
-                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-                    borderColor: const Color(0xFF8B8B8B),
-                    borderRadius: 80,
-                    borderWidth: 1,
-                    onTap: () => Navigator.pop(context),
-                  ),
-                ),
-              ],
+            ElevateHeader(
+              title: "${widget.authorName}'s",
+              subTitle: "Comments",
+              titleSize: 28,
+              subtitleSize: 20,
+              showBackButton: true,
             ),
             Expanded(
               child: isLoading

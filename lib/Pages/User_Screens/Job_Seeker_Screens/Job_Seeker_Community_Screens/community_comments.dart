@@ -227,7 +227,6 @@ class CommunityCommentsState extends ConsumerState<CommunityComments> {
                           physics: const AlwaysScrollableScrollPhysics(),
                           child: Column(
                             children: comments.map((comment) {
-                              final isMine = comment.authorID == myID;
                               return Padding(
                                 key: ValueKey(comment.commentID),
                                 padding: const EdgeInsets.only(bottom: 12),
@@ -238,9 +237,7 @@ class CommunityCommentsState extends ConsumerState<CommunityComments> {
                                       "lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg",
                                   name: comment.authorName,
                                   shortDescription: "Job Seeker",
-                                  onDeleteTap: isMine
-                                      ? () => deleteComment(comment)
-                                      : null,
+                                  onDeleteTap: null,
                                 ),
                               );
                             }).toList(),

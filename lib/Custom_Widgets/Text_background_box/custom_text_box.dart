@@ -1,10 +1,8 @@
 import 'package:elevate_app/Custom_Widgets/Text/custom_text.dart';
 import 'package:flutter/material.dart';
 
-
 class CustomTextBox extends StatelessWidget {
-
- // Text Properties
+  // Text Properties
   final String text;
   final double textSize;
   final Color textColor;
@@ -34,7 +32,8 @@ class CustomTextBox extends StatelessWidget {
   final double marginTop;
   final double marginBottom;
 
-  const CustomTextBox({super.key,
+  const CustomTextBox({
+    super.key,
     required this.text,
     this.textSize = 14,
     this.textColor = Colors.black,
@@ -56,9 +55,10 @@ class CustomTextBox extends StatelessWidget {
     this.marginLeft = 0,
     this.marginRight = 0,
     this.marginTop = 0,
-    this.marginBottom = 0,});
+    this.marginBottom = 0,
+  });
 
-@override
+  @override
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.fromLTRB(
@@ -90,6 +90,7 @@ class CustomTextBox extends StatelessWidget {
           lineHeight: lineHeight,
           textAlign: textAlign,
           maxLines: maxLines,
+          overflow: TextOverflow.ellipsis,
         ),
       ),
     );

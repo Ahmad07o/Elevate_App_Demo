@@ -79,30 +79,11 @@ class _AdminForgetScreenState extends ConsumerState<AdminForgetScreen> {
         value: SystemUiOverlayStyle.light,
         child: Column(
           children: [
-            Stack(
-              children: [
-                const ElevateHeader(
-                  title: "Your Info",
-                  subTitle: "Let's Discover Yourself",
-                ),
-                Positioned(
-                  top: 170,
-                  right: 120,
-                  child: TexxtButton(
-                    text: "Back",
-                    width: 120,
-                    height: 50,
-                    textSize: 12,
-                    textWeight: FontWeight.w500,
-                    textColor: const Color.fromARGB(255, 255, 255, 255),
-                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-                    borderColor: const Color(0xFF8B8B8B),
-                    borderRadius: 80,
-                    borderWidth: 1,
-                    onTap: goBack,
-                  ),
-                ),
-              ],
+            ElevateHeader(
+              title: "Your Info",
+              subTitle: "Let's Discover Yourself",
+              showBackButton: true,
+              onBackTap: goBack,
             ),
             Expanded(
               child: Padding(
@@ -131,7 +112,11 @@ class _AdminForgetScreenState extends ConsumerState<AdminForgetScreen> {
                       ),
                       const SizedBox(height: 30),
                       isLoading
-                          ? const Center(child: CircularProgressIndicator())
+                          ? const Center(
+                              child: CircularProgressIndicator(
+                                color: Colors.black,
+                              ),
+                            )
                           : TextButtonGradient(
                               text: "Send Reset Link",
                               height: 50,

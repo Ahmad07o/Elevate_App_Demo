@@ -37,33 +37,13 @@ class _AllTrendingSkillsScreenState extends State<AllTrendingSkillsScreen> {
 
       body: Column(
         children: [
-          Stack(
-              children: [
-                ElevateHeader(
-                  title: "Hot Skills",
-                  subTitle: "Practice the skills shaping the tech market",
-                  titleSize: 40,
-                  subtitleSize: 25,
-                ),
-                Positioned(
-                  top: 170,
-                  right: 120,
-                  child: TexxtButton(
-                    text: "Back",
-                    width: 120,
-                    height: 50,
-                    textSize: 12,
-                    textWeight: FontWeight.w500,
-                    textColor: const Color.fromARGB(255, 255, 255, 255),
-                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-                    borderColor: const Color(0xFF8B8B8B),
-                    borderRadius: 80,
-                    borderWidth: 1,
-                    onTap: () => Navigator.pop(context),
-                  ),
-                ),
-              ],
-            ),
+          ElevateHeader(
+            title: "Hot Skills",
+            subTitle: "Practice the skills shaping the tech market",
+            titleSize: 40,
+            subtitleSize: 25,
+            showBackButton: true,
+          ),
 
           Expanded(
             child: /* skills.isEmpty
@@ -114,52 +94,106 @@ class AllTrendingSkillsScreen extends StatefulWidget {
 }
 
 class _AllTrendingSkillsScreenState extends State<AllTrendingSkillsScreen> {
+  // Replace this with real data from your API/model later
+  final List<Map<String, String>> trendingSkills = const [
+    {
+      "title": "UI/UX Designer",
+      "company": "Microsoft",
+      "location": "USA",
+      "startingSalary": "600",
+      "endingSalary": "900",
+    },
+    {
+      "title": "Flutter Developer",
+      "company": "Google",
+      "location": "Canada",
+      "startingSalary": "700",
+      "endingSalary": "1000",
+    },
+    {
+      "title": "Backend Engineer",
+      "company": "Amazon",
+      "location": "UK",
+      "startingSalary": "800",
+      "endingSalary": "1200",
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Meta",
+      "location": "USA",
+      "startingSalary": "500",
+      "endingSalary": "850",
+    },
+    {
+      "title": "Product Manager",
+      "company": "Apple",
+      "location": "USA",
+      "startingSalary": "900",
+      "endingSalary": "1400",
+    },
+    {
+      "title": "DevOps Engineer",
+      "company": "Netflix",
+      "location": "Germany",
+      "startingSalary": "750",
+      "endingSalary": "1100",
+    },
+    {
+      "title": "Graphic Designer",
+      "company": "Adobe",
+      "location": "Australia",
+      "startingSalary": "400",
+      "endingSalary": "700",
+    },
+    {
+      "title": "Content Writer",
+      "company": "Spotify",
+      "location": "Sweden",
+      "startingSalary": "350",
+      "endingSalary": "600",
+    },
+    {
+      "title": "Mobile App Developer",
+      "company": "Samsung",
+      "location": "South Korea",
+      "startingSalary": "650",
+      "endingSalary": "950",
+    },
+    {
+      "title": "AI/ML Engineer",
+      "company": "OpenAI",
+      "location": "USA",
+      "startingSalary": "1000",
+      "endingSalary": "1600",
+    },
+  ];
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Column(
         children: [
-          Stack(
-              children: [
-                ElevateHeader(
-                  title: "Hot Skills",
-                  subTitle: "Practice the skills shaping the tech market",
-                  titleSize: 40,
-                  subtitleSize: 25,
-                ),
-                Positioned(
-                  top: 170,
-                  right: 120,
-                  child: TexxtButton(
-                    text: "Back",
-                    width: 120,
-                    height: 50,
-                    textSize: 12,
-                    textWeight: FontWeight.w500,
-                    textColor: const Color.fromARGB(255, 255, 255, 255),
-                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-                    borderColor: const Color(0xFF8B8B8B),
-                    borderRadius: 80,
-                    borderWidth: 1,
-                    onTap: () => Navigator.pop(context),
-                  ),
-                ),
-              ],
-            ),
-
+          ElevateHeader(
+            title: "Hot Skills",
+            subTitle: "Practice the skills",
+            titleSize: 25,
+            subtitleSize: 15,
+            showBackButton: true,
+          ),
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.only(left: 30, right: 30, bottom: 30),
-              itemCount: 10, // temporary static count
+              itemCount: trendingSkills.length,
               itemBuilder: (context, index) {
+                final skill = trendingSkills[index];
                 return Padding(
                   padding: const EdgeInsets.only(top: 10, bottom: 15),
                   child: SkillCard(
-                    title: "UI/UX Designer Noobody",
-                    company: "Microsoft",
-                    location: "USA",
-                    startingSalary: "600",
-                    endingSalary: "900",
+                    title: skill["title"]!,
+                    company: skill["company"]!,
+                    location: skill["location"]!,
+                    startingSalary: skill["startingSalary"]!,
+                    endingSalary: skill["endingSalary"]!,
                   ),
                 );
               },

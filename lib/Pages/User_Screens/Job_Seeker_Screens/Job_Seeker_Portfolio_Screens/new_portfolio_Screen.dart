@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:elevate_app/Custom_Widgets/Buttons/contain_icon_text_button.dart';
 import 'package:elevate_app/Custom_Widgets/Buttons/text_button_gradient.dart';
 import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
@@ -5,7 +6,9 @@ import 'package:elevate_app/Custom_Widgets/Header/elevate_header.dart';
 import 'package:elevate_app/Custom_Widgets/Test_Fields/custom_Text_Field.dart';
 import 'package:elevate_app/Custom_Widgets/Text/custom_text.dart';
 import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 class NewPortfolioScreen extends StatefulWidget {
   const NewPortfolioScreen({super.key});
@@ -18,10 +21,54 @@ class _NewPortfolioScreenState extends State<NewPortfolioScreen> {
   final TextEditingController titleController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
 
+  final ValueNotifier<List<File>> imagesNotifier = ValueNotifier<List<File>>(
+    [],
+  );
+  final ValueNotifier<List<PlatformFile>> filesNotifier =
+      ValueNotifier<List<PlatformFile>>([]);
+
+  final ImagePicker picker = ImagePicker();
+
+  Future<void> pickImage() async {
+    final XFile? pickedFile = await picker.pickImage(
+      source: ImageSource.gallery,
+    );
+    if (pickedFile != null) {
+      final currentImages = List<File>.from(imagesNotifier.value);
+      currentImages.add(File(pickedFile.path));
+      imagesNotifier.value = currentImages;
+    }
+  }
+
+  void removeImage(int index) {
+    final currentImages = List<File>.from(imagesNotifier.value);
+    currentImages.removeAt(index);
+    imagesNotifier.value = currentImages;
+  }
+
+  Future<void> pickFiles() async {
+    final FilePickerResult? result = await FilePicker.platform.pickFiles(
+      allowMultiple: true,
+    );
+    if (result != null) {
+      final currentFiles = List<PlatformFile>.from(filesNotifier.value);
+      currentFiles.addAll(result.files);
+      filesNotifier.value = currentFiles;
+    }
+  }
+
+  void removeFile(int index) {
+    final currentFiles = List<PlatformFile>.from(filesNotifier.value);
+    currentFiles.removeAt(index);
+    filesNotifier.value = currentFiles;
+  }
+
   @override
   void dispose() {
     titleController.dispose();
     descriptionController.dispose();
+    imagesNotifier.dispose();
+    filesNotifier.dispose();
     super.dispose();
   }
 
@@ -31,33 +78,13 @@ class _NewPortfolioScreenState extends State<NewPortfolioScreen> {
       backgroundColor: const Color(0xFFF5F5F5),
       body: Column(
         children: [
-          Stack(
-              children: [
-                ElevateHeader(
-                  title: "Portfolio Project",
-                  subTitle: "Add new project",
-                  titleSize: 40,
-                  subtitleSize: 25,
-                ),
-                Positioned(
-                  top: 170,
-                  right: 120,
-                  child: TexxtButton(
-                    text: "Back",
-                    width: 120,
-                    height: 50,
-                    textSize: 12,
-                    textWeight: FontWeight.w500,
-                    textColor: const Color.fromARGB(255, 255, 255, 255),
-                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-                    borderColor: const Color(0xFF8B8B8B),
-                    borderRadius: 80,
-                    borderWidth: 1,
-                    onTap: () => Navigator.pop(context),
-                  ),
-                ),
-              ],
-            ),
+          ElevateHeader(
+            title: "Portfolio Project",
+            subTitle: "Add new project",
+            titleSize: 25,
+            subtitleSize: 15,
+            showBackButton: true,
+          ),
           Expanded(
             child: SingleChildScrollView(
               child: Padding(
@@ -73,20 +100,78 @@ class _NewPortfolioScreenState extends State<NewPortfolioScreen> {
                       fontWeight: FontWeight.w700,
                       color: ElevateColor.lightgray,
                     ),
-
                     const SizedBox(height: 16),
 
-                    Container(
+                    SizedBox(
                       height: 120,
-                      width: 140,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFEAEAEA),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: const Icon(
-                        Icons.add,
-                        size: 40,
-                        color: Colors.grey,
+                      child: ValueListenableBuilder<List<File>>(
+                        valueListenable: imagesNotifier,
+                        builder: (context, images, child) {
+                          return ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: images.length + 1,
+                            itemBuilder: (context, index) {
+                              if (index == images.length) {
+                                return GestureDetector(
+                                  onTap: pickImage,
+                                  child: Container(
+                                    width: 140,
+                                    margin: const EdgeInsets.only(right: 12),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFEAEAEA),
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    child: const Center(
+                                      child: Icon(
+                                        Icons.add,
+                                        size: 40,
+                                        color: Colors.grey,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }
+
+                              return Stack(
+                                children: [
+                                  Container(
+                                    width: 140,
+                                    margin: const EdgeInsets.only(right: 12),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    clipBehavior: Clip.antiAlias,
+                                    child: Image.file(
+                                      images[index],
+                                      fit: BoxFit.cover,
+                                      width: 140,
+                                      height: 120,
+                                    ),
+                                  ),
+                                  Positioned(
+                                    top: 6,
+                                    right: 18,
+                                    child: GestureDetector(
+                                      onTap: () => removeImage(index),
+                                      child: Container(
+                                        padding: const EdgeInsets.all(4),
+                                        decoration: const BoxDecoration(
+                                          color: Colors.red,
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: const Icon(
+                                          Icons.remove,
+                                          color: Colors.white,
+                                          size: 16,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
+                          );
+                        },
                       ),
                     ),
 
@@ -98,7 +183,6 @@ class _NewPortfolioScreenState extends State<NewPortfolioScreen> {
                       cursorColor: Colors.black,
                       underlineColor: Colors.grey,
                     ),
-
                     const SizedBox(height: 40),
 
                     CustomTextField(
@@ -107,7 +191,6 @@ class _NewPortfolioScreenState extends State<NewPortfolioScreen> {
                       cursorColor: Colors.black,
                       underlineColor: Colors.grey,
                     ),
-
                     const SizedBox(height: 25),
 
                     const CustomText(
@@ -116,10 +199,52 @@ class _NewPortfolioScreenState extends State<NewPortfolioScreen> {
                       fontWeight: FontWeight.w700,
                       color: ElevateColor.lightgray,
                     ),
-
                     const SizedBox(height: 12),
 
-                    ContainIconTextButton(text: "Add Files", onTap: () {}),
+                    ContainIconTextButton(text: "Add Files", onTap: pickFiles),
+                    const SizedBox(height: 12),
+
+                    ValueListenableBuilder<List<PlatformFile>>(
+                      valueListenable: filesNotifier,
+                      builder: (context, files, child) {
+                        if (files.isEmpty) return const SizedBox.shrink();
+                        return Column(
+                          children: files.asMap().entries.map((entry) {
+                            int index = entry.key;
+                            PlatformFile file = entry.value;
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 8.0),
+                              child: Row(
+                                children: [
+                                  const Icon(
+                                    Icons.insert_drive_file,
+                                    color: Colors.grey,
+                                    size: 20,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: CustomText(
+                                      text: file.name,
+                                      fontSize: 14,
+                                      color: ElevateColor.black,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  IconButton(
+                                    icon: const Icon(
+                                      Icons.close,
+                                      color: Colors.red,
+                                      size: 20,
+                                    ),
+                                    onPressed: () => removeFile(index),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }).toList(),
+                        );
+                      },
+                    ),
 
                     const SizedBox(height: 40),
 
@@ -133,10 +258,20 @@ class _NewPortfolioScreenState extends State<NewPortfolioScreen> {
                       borderColor: ElevateColor.gray,
                       borderWidth: 1,
                       onTap: () {
+                        if (titleController.text.isEmpty) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text("Title is required")),
+                          );
+                          return;
+                        }
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text("Project Added Successfully!"),
+                          ),
+                        );
                         Navigator.pop(context);
                       },
                     ),
-
                     const SizedBox(height: 35),
 
                     TexxtButton(
@@ -153,7 +288,6 @@ class _NewPortfolioScreenState extends State<NewPortfolioScreen> {
                         Navigator.pop(context);
                       },
                     ),
-
                     const SizedBox(height: 40),
                   ],
                 ),

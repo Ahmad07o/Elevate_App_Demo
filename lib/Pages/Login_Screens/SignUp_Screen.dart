@@ -6,6 +6,7 @@ import 'package:elevate_app/Custom_Widgets/Header/elevate_header.dart';
 import 'package:elevate_app/Custom_Widgets/Test_Fields/custom_Text_Field.dart';
 import 'package:elevate_app/Custom_Widgets/Text/custom_text.dart';
 import 'package:elevate_app/Database/Online_Database/auth_provider.dart';
+import 'package:elevate_app/Navigations/admin_bottom_navigation.dart';
 import 'package:elevate_app/Navigations/company_bottom_navigation.dart';
 
 import 'package:elevate_app/Navigations/job_seeker_bottom_navigation.dart';
@@ -27,7 +28,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   late TextEditingController emailController;
   late TextEditingController passwordController;
 
-  List<String> roleOptions = ["Job Seeker", "Company"];
+  List<String> roleOptions = ["Job Seeker", "Company", "Admin"];
   String? selectedRole;
 
   @override
@@ -57,32 +58,11 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         value: SystemUiOverlayStyle.light,
         child: Column(
           children: [
-            Stack(
-              children: [
-                ElevateHeader(
-                  title: "Sign Up to your",
-                  subTitle: "Account",
-                  titleSize: 40,
-                  subtitleSize: 25,
-                ),
-                Positioned(
-                  top: 170,
-                  right: 120,
-                  child: TexxtButton(
-                    text: "Back",
-                    width: 120,
-                    height: 50,
-                    textSize: 12,
-                    textWeight: FontWeight.w500,
-                    textColor: const Color.fromARGB(255, 255, 255, 255),
-                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-                    borderColor: const Color(0xFF8B8B8B),
-                    borderRadius: 80,
-                    borderWidth: 1,
-                    onTap: () => Navigator.pop(context),
-                  ),
-                ),
-              ],
+            ElevateHeader(
+              title: "Sign Up to your",
+              subTitle: "Account",
+              titleSize: 40,
+              subtitleSize: 25,
             ),
             Expanded(
               child: Padding(
@@ -179,7 +159,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       ),
                       SizedBox(height: 8),
                       CustomDropDown(
-                        hintText: "Job Seeker / Company",
+                        hintText: "Job Seeker / Company / Admin",
                         items: roleOptions,
                         value: selectedRole,
                         width: double.infinity,
@@ -232,9 +212,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                                   return;
                                 }
 
-                                final userType = selectedRole == "Job Seeker"
-                                    ? "JobSeeker"
-                                    : "Company";
+                                String userType = "";
+                                if (selectedRole == "Job Seeker") {
+                                  userType = "JobSeeker";
+                                } else if (selectedRole == "Company") {
+                                  userType = "Company";
+                                } else if (selectedRole == "Admin") {
+                                  userType = "Admin";
+                                }
 
                                 final success = await ref
                                     .read(authProvider.notifier)
@@ -249,21 +234,31 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
                                 if (success) {
                                   // Navigate immediately — no email verification in prototype
-                                  if (userType == 'JobSeeker') {
+                                  if (selectedRole == 'Job Seeker') {
                                     Navigator.pushReplacement(
                                       context,
                                       MaterialPageRoute(
-                                        builder: (_) => JobSeekerBottomNavigation(
-                                          niche: 'Flutter Developer',
-                                          experience: '2 Year',
-                                        ),
+                                        builder: (_) =>
+                                            JobSeekerBottomNavigation(
+                                              niche: 'Flutter Developer',
+                                              experience: '2 Year',
+                                            ),
                                       ),
                                     );
-                                  } else {
+                                  } else if (selectedRole == 'Company') {
                                     Navigator.pushReplacement(
                                       context,
                                       MaterialPageRoute(
-                                        builder: (_) => CompanyBottomNavigation(),
+                                        builder: (_) =>
+                                            CompanyBottomNavigation(),
+                                      ),
+                                    );
+                                  } else if (selectedRole == 'Admin') {
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) =>
+                                            const AdminBottomNavigation(),
                                       ),
                                     );
                                   }

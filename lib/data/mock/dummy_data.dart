@@ -28,7 +28,8 @@ import 'package:elevate_app/Data_Model_Classes/Firebase_Online_Models/question_m
 // ──────────────────────────────────────────────────────────────
 class MockSession {
   static String currentUserID = 'js_001';
-  static String currentUserType = 'JobSeeker'; // 'JobSeeker' | 'Company' | 'Admin'
+  static String currentUserType =
+      'JobSeeker'; // 'JobSeeker' | 'Company' | 'Admin'
 }
 
 // ──────────────────────────────────────────────────────────────
@@ -42,7 +43,8 @@ class DummyData {
       name: 'Ahtisham Ahmed',
       email: 'ahtisham@gmail.com',
       password: '123456',
-      profilePic: 'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
+      profilePic:
+          'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
       location: 'Lahore, Pakistan',
       about:
           'Passionate Flutter developer with 2+ years of experience building cross-platform applications. '
@@ -64,8 +66,16 @@ class DummyData {
       earnedBadges: ['badge_001'],
       totalBadgesEarned: 1,
       education: [
-        EducationModel(year: '2022', title: 'BSc Computer Science', school: 'FAST NUCES Lahore'),
-        EducationModel(year: '2018', title: 'FSc Pre-Engineering', school: 'Punjab College'),
+        EducationModel(
+          year: '2022',
+          title: 'BSc Computer Science',
+          school: 'FAST NUCES Lahore',
+        ),
+        EducationModel(
+          year: '2018',
+          title: 'FSc Pre-Engineering',
+          school: 'Punjab College',
+        ),
       ],
       jobExperience: [
         JobExperienceModel(
@@ -81,7 +91,7 @@ class DummyData {
       name: 'Sara Khan',
       email: 'sara@gmail.com',
       password: '123456',
-      profilePic: '',
+      profilePic: 'lib/Resources/Images/Profile_Images/Sara_Khan.jfif',
       location: 'Karachi, Pakistan',
       about: 'Full-stack developer with a love for AI and data science.',
       shortDescription: 'Full Stack Developer',
@@ -101,7 +111,11 @@ class DummyData {
       earnedBadges: ['badge_002'],
       totalBadgesEarned: 1,
       education: [
-        EducationModel(year: '2021', title: 'BSc Software Engineering', school: 'NED University'),
+        EducationModel(
+          year: '2021',
+          title: 'BSc Software Engineering',
+          school: 'NED University',
+        ),
       ],
       jobExperience: [
         JobExperienceModel(
@@ -117,9 +131,10 @@ class DummyData {
       name: 'Bilal Raza',
       email: 'bilal@gmail.com',
       password: '123456',
-      profilePic: '',
+      profilePic: 'lib/Resources/Images/Profile_Images/Bilal_Raza.jfif',
       location: 'Islamabad, Pakistan',
-      about: 'Backend engineer specializing in Node.js and cloud infrastructure.',
+      about:
+          'Backend engineer specializing in Node.js and cloud infrastructure.',
       shortDescription: 'Backend Engineer',
       experienceLevel: 'Junior',
       skillCount: 3,
@@ -137,7 +152,11 @@ class DummyData {
       earnedBadges: [],
       totalBadgesEarned: 0,
       education: [
-        EducationModel(year: '2023', title: 'BSc Computer Science', school: 'COMSATS'),
+        EducationModel(
+          year: '2023',
+          title: 'BSc Computer Science',
+          school: 'COMSATS',
+        ),
       ],
       jobExperience: [],
     ),
@@ -164,7 +183,11 @@ class DummyData {
       followRequests: [],
       employeeList: ['emp_001'],
       companyWeaknessList: ['High Workload', 'Tight Deadlines'],
-      companyStrengthList: ['Innovation', 'Collaboration', 'Supportive Management'],
+      companyStrengthList: [
+        'Innovation',
+        'Collaboration',
+        'Supportive Management',
+      ],
       achievementList: ['Best FinTech Startup 2024', 'ISO 27001 Certified'],
       receivedApplications: ['app_001'],
       postedJobs: ['job_001', 'job_002', 'job_003'],
@@ -176,8 +199,9 @@ class DummyData {
       companyName: 'SoftGenics',
       industry: 'Software Development',
       website: 'www.softgenics.com',
-      logo: '',
-      description: 'SoftGenics builds enterprise software solutions for global clients.',
+      logo: 'lib/Resources/Images/Profile_Images/Soft_Genic.jfif',
+      description:
+          'SoftGenics builds enterprise software solutions for global clients.',
       location: 'Karachi, Pakistan',
       companySize: 60,
       activeJobs: 2,
@@ -198,8 +222,9 @@ class DummyData {
       companyName: 'CloudWorks',
       industry: 'Cloud Computing',
       website: 'www.cloudworks.io',
-      logo: '',
-      description: 'CloudWorks provides scalable cloud infrastructure and DevOps consulting.',
+      logo: 'lib/Resources/Images/Profile_Images/Cloud_Works.png',
+      description:
+          'CloudWorks provides scalable cloud infrastructure and DevOps consulting.',
       location: 'Islamabad, Pakistan',
       companySize: 30,
       activeJobs: 1,
@@ -231,7 +256,8 @@ class DummyData {
       jobID: 'job_001',
       companyID: 'company_001',
       title: 'Flutter Developer',
-      description: 'Build and maintain cross-platform mobile applications using Flutter and Dart.',
+      description:
+          'Build and maintain cross-platform mobile applications using Flutter and Dart.',
       location: 'Lahore, Pakistan',
       jobType: 'Full Time',
       salary: '\$800 – \$1,200/month',
@@ -245,7 +271,8 @@ class DummyData {
       jobID: 'job_002',
       companyID: 'company_001',
       title: 'UI/UX Designer',
-      description: 'Design user interfaces and improve user experience for web and mobile platforms.',
+      description:
+          'Design user interfaces and improve user experience for web and mobile platforms.',
       location: 'Remote',
       jobType: 'Part Time',
       salary: '\$600/month',
@@ -273,7 +300,8 @@ class DummyData {
       jobID: 'job_004',
       companyID: 'company_002',
       title: 'React Developer',
-      description: 'Build fast, responsive web applications using React.js and TypeScript.',
+      description:
+          'Build fast, responsive web applications using React.js and TypeScript.',
       location: 'Karachi, Pakistan',
       jobType: 'Full Time',
       salary: '\$900/month',
@@ -315,7 +343,8 @@ class DummyData {
       jobID: 'job_007',
       companyID: 'company_001',
       title: 'Data Analyst',
-      description: 'Analyze financial data and provide actionable business insights.',
+      description:
+          'Analyze financial data and provide actionable business insights.',
       location: 'Lahore, Pakistan',
       jobType: 'Full Time',
       salary: '\$850/month',
@@ -329,12 +358,104 @@ class DummyData {
       jobID: 'job_008',
       companyID: 'company_002',
       title: 'Machine Learning Engineer',
-      description: 'Build and deploy ML models at scale for enterprise clients.',
+      description:
+          'Build and deploy ML models at scale for enterprise clients.',
       location: 'Remote',
       jobType: 'Full Time',
       salary: '\$1,500/month',
       requiredSkills: ['Python', 'TensorFlow', 'PyTorch'],
       experienceLevel: 'Senior',
+      applicants: [],
+      isClosed: false,
+      isExternal: false,
+    ),
+    // ── Extra jobs to make filtering rich ──────────────────────
+    JobPostModel(
+      jobID: 'job_009',
+      companyID: 'company_001',
+      title: 'Senior Flutter Developer',
+      description:
+          'Lead cross-platform mobile development using Flutter. Drive architecture decisions and mentor junior devs.',
+      location: 'Lahore, Pakistan',
+      jobType: 'Full Time',
+      salary: '\$1,500/month',
+      requiredSkills: ['Flutter', 'Dart'],
+      experienceLevel: 'Senior',
+      applicants: [],
+      isClosed: false,
+      isExternal: false,
+    ),
+    JobPostModel(
+      jobID: 'job_010',
+      companyID: 'company_003',
+      title: 'Python Backend Developer',
+      description:
+          'Design scalable REST APIs using Django / FastAPI. Deep knowledge of Python required.',
+      location: 'Remote',
+      jobType: 'Full Time',
+      salary: '\$1,100/month',
+      requiredSkills: ['Python', 'Django', 'PostgreSQL'],
+      experienceLevel: 'Mid-Level',
+      applicants: [],
+      isClosed: false,
+      isExternal: false,
+    ),
+    JobPostModel(
+      jobID: 'job_011',
+      companyID: 'company_002',
+      title: 'JavaScript Frontend Engineer',
+      description:
+          'Build dynamic, responsive web interfaces using React and modern JavaScript (ES2024+).',
+      location: 'Karachi, Pakistan',
+      jobType: 'Full Time',
+      salary: '\$950/month',
+      requiredSkills: ['JavaScript', 'React', 'HTML', 'CSS'],
+      experienceLevel: 'Mid-Level',
+      applicants: [],
+      isClosed: false,
+      isExternal: false,
+    ),
+    JobPostModel(
+      jobID: 'job_012',
+      companyID: 'company_003',
+      title: 'Data Scientist – Python',
+      description:
+          'Apply machine learning techniques to large datasets. Proficiency in Python and pandas essential.',
+      location: 'Islamabad, Pakistan',
+      jobType: 'Full Time',
+      salary: '\$1,300/month',
+      requiredSkills: ['Python', 'Machine Learning', 'Pandas'],
+      experienceLevel: 'Senior',
+      applicants: [],
+      isClosed: false,
+      isExternal: false,
+    ),
+    JobPostModel(
+      jobID: 'job_013',
+      companyID: 'company_001',
+      title: 'Mobile App Developer (Flutter)',
+      description:
+          'Build and ship high-quality Flutter apps for both Android and iOS.',
+      location: 'Remote',
+      jobType: 'Part Time',
+      salary: '\$700/month',
+      requiredSkills: ['Flutter', 'Firebase'],
+      experienceLevel: 'Junior',
+      applicants: [],
+      isClosed: false,
+      isExternal: false,
+    ),
+    JobPostModel(
+      jobID: 'job_014',
+      companyID: 'company_002',
+      title: 'Full-Stack JavaScript Developer',
+      description:
+          'Work across Node.js backend and React frontend. Strong JavaScript skills mandatory.',
+      location: 'Remote',
+      jobType: 'Full Time',
+      salary: '\$1,200/month',
+      requiredSkills: ['JavaScript', 'Node.js', 'React'],
+      experienceLevel: 'Mid-Level',
       applicants: [],
       isClosed: false,
       isExternal: false,
@@ -346,9 +467,10 @@ class DummyData {
     PostModel(
       postID: 'post_001',
       authorID: 'js_001',
-      authorName: 'Ahtisham Ahmed',
+      authorName: 'Muhammad Ahtisham',
       authorType: 'JobSeeker',
-      authorProfilePic: 'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
+      authorProfilePic:
+          'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
       title: 'My Flutter Journey',
       content:
           'Started learning Flutter 2 years ago and I\'m amazed at how far I\'ve come. '
@@ -363,7 +485,8 @@ class DummyData {
       authorID: 'js_001',
       authorName: 'Ahtisham Ahmed',
       authorType: 'JobSeeker',
-      authorProfilePic: 'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
+      authorProfilePic:
+          'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
       title: 'New Portfolio Project Live!',
       content:
           'Just finished my latest portfolio piece — a full e-commerce app built with Flutter & Firebase. '
@@ -378,7 +501,7 @@ class DummyData {
       authorID: 'js_002',
       authorName: 'Sara Khan',
       authorType: 'JobSeeker',
-      authorProfilePic: '',
+      authorProfilePic: 'lib/Resources/Images/Profile_Images/Sara_Khan.jfif',
       title: 'AI is changing how we code',
       content:
           'Been experimenting with LLM-assisted development workflows. Productivity is up 40%. '
@@ -394,7 +517,7 @@ class DummyData {
       authorName: 'TechNova Inc.',
       authorType: 'Company',
       authorProfilePic: 'lib/Resources/Images/Profile_Images/Company_Logo.jpg',
-      title: 'We are Hiring! 🚀',
+      title: 'We are Hiring! ',
       content:
           'TechNova is looking for talented Flutter developers and UI/UX designers. '
           'Join our team and work on cutting-edge FinTech products. Apply now!',
@@ -408,7 +531,7 @@ class DummyData {
       authorID: 'company_002',
       authorName: 'SoftGenics',
       authorType: 'Company',
-      authorProfilePic: '',
+      authorProfilePic: 'lib/Resources/Images/Profile_Images/Soft_Genic.jfif',
       title: 'Tech Talk: Clean Architecture',
       content:
           'We hosted an internal tech talk on clean architecture in Flutter. '
@@ -493,31 +616,36 @@ class DummyData {
     SkillModel(
       skillID: 'skill_001',
       skillName: 'Flutter',
-      skillDescription: 'Cross-platform mobile development using the Flutter framework and Dart.',
+      skillDescription:
+          'Cross-platform mobile development using the Flutter framework and Dart.',
       skillImage: 'lib/Resources/Images/App_Logo_Icon.png',
     ),
     SkillModel(
       skillID: 'skill_002',
       skillName: 'Python',
-      skillDescription: 'General-purpose programming language widely used in AI and data science.',
+      skillDescription:
+          'General-purpose programming language widely used in AI and data science.',
       skillImage: 'lib/Resources/Images/Skills/python.png',
     ),
     SkillModel(
       skillID: 'skill_003',
       skillName: 'Java',
-      skillDescription: 'Object-oriented language used for Android development and enterprise apps.',
+      skillDescription:
+          'Object-oriented language used for Android development and enterprise apps.',
       skillImage: 'lib/Resources/Images/Skills/java.png',
     ),
     SkillModel(
       skillID: 'skill_004',
       skillName: 'C#',
-      skillDescription: 'Microsoft language used for .NET applications, games (Unity), and enterprise software.',
+      skillDescription:
+          'Microsoft language used for .NET applications, games (Unity), and enterprise software.',
       skillImage: 'lib/Resources/Images/Skills/sharp.png',
     ),
     SkillModel(
       skillID: 'skill_005',
       skillName: 'JavaScript',
-      skillDescription: 'The language of the web. Used for front-end, back-end (Node.js), and mobile (React Native).',
+      skillDescription:
+          'The language of the web. Used for front-end, back-end (Node.js), and mobile (React Native).',
       skillImage: 'lib/Resources/Images/App_Logo_Icon.png',
     ),
   ];
@@ -568,7 +696,8 @@ class DummyData {
         ),
         QuestionModel(
           questionID: 'q_002',
-          questionText: 'Which widget is used to display a list of items in Flutter?',
+          questionText:
+              'Which widget is used to display a list of items in Flutter?',
           options: ['Column', 'ListView', 'Stack', 'Row'],
           correctAnswer: 'ListView',
           marks: 10,
@@ -576,13 +705,19 @@ class DummyData {
         QuestionModel(
           questionID: 'q_003',
           questionText: 'What does the "const" keyword ensure in Flutter?',
-          options: ['Runtime evaluation', 'Compile-time constant', 'Mutable state', 'Async behavior'],
+          options: [
+            'Runtime evaluation',
+            'Compile-time constant',
+            'Mutable state',
+            'Async behavior',
+          ],
           correctAnswer: 'Compile-time constant',
           marks: 10,
         ),
         QuestionModel(
           questionID: 'q_004',
-          questionText: 'Which state management solution is official from the Flutter team?',
+          questionText:
+              'Which state management solution is official from the Flutter team?',
           options: ['Riverpod', 'Bloc', 'Provider', 'GetX'],
           correctAnswer: 'Provider',
           marks: 10,
@@ -625,7 +760,12 @@ class DummyData {
         QuestionModel(
           questionID: 'q_008',
           questionText: 'What does "self" refer to in a Python class?',
-          options: ['The class itself', 'The current instance', 'The parent class', 'A static method'],
+          options: [
+            'The class itself',
+            'The current instance',
+            'The parent class',
+            'A static method',
+          ],
           correctAnswer: 'The current instance',
           marks: 10,
         ),
@@ -650,10 +790,44 @@ class DummyData {
         ),
       ],
     ),
+    TestModel(
+      testID: 'test_003',
+      skillID: 'skill_003',
+      testName: 'Java Programming Assessment',
+      passingScore: 60.0,
+      durationMinutes: 15,
+      questions: [
+        QuestionModel(
+          questionID: 'q_011',
+          questionText: 'Which keyword is used to create a subclass in Java?',
+          options: ['implements', 'extends', 'inherits', 'super'],
+          correctAnswer: 'extends',
+          marks: 10,
+        ),
+      ],
+    ),
+    TestModel(
+      testID: 'test_005',
+      skillID: 'skill_005',
+      testName: 'JavaScript Web Development Assessment',
+      passingScore: 60.0,
+      durationMinutes: 15,
+      questions: [
+        QuestionModel(
+          questionID: 'q_012',
+          questionText:
+              'Which keyword defines a block-scoped local variable in JavaScript?',
+          options: ['var', 'let', 'const', 'both let and const'],
+          correctAnswer: 'both let and const',
+          marks: 10,
+        ),
+      ],
+    ),
   ];
 
   // ── Test Results ─────────────────────────────────────────────
   static final List<ResultModel> results = [
+    // js_001 – Flutter (Gold: 90%)
     ResultModel(
       resultID: 'result_001',
       jobSeekerID: 'js_001',
@@ -661,11 +835,61 @@ class DummyData {
       score: 90.0,
       isPassed: true,
       startedAt: DateTime.now().subtract(const Duration(days: 10, hours: 2)),
-      completedAt: DateTime.now().subtract(const Duration(days: 10, hours: 1, minutes: 45)),
+      completedAt: DateTime.now().subtract(
+        const Duration(days: 10, hours: 1, minutes: 45),
+      ),
       timeTakenSeconds: 900,
       attemptNumber: 1,
       cooldownUntil: null,
       badgeEarned: 'badge_001',
+    ),
+    // js_001 – Python (Silver: 80%)
+    ResultModel(
+      resultID: 'result_002',
+      jobSeekerID: 'js_001',
+      testID: 'test_002',
+      score: 80.0,
+      isPassed: true,
+      startedAt: DateTime.now().subtract(const Duration(days: 7, hours: 3)),
+      completedAt: DateTime.now().subtract(
+        const Duration(days: 7, hours: 2, minutes: 50),
+      ),
+      timeTakenSeconds: 600,
+      attemptNumber: 1,
+      cooldownUntil: null,
+      badgeEarned: 'badge_002',
+    ),
+    // js_001 – JavaScript (Silver: 75%)
+    ResultModel(
+      resultID: 'result_003',
+      jobSeekerID: 'js_001',
+      testID: 'test_005',
+      score: 75.0,
+      isPassed: true,
+      startedAt: DateTime.now().subtract(const Duration(days: 4, hours: 1)),
+      completedAt: DateTime.now().subtract(
+        const Duration(days: 4, hours: 0, minutes: 50),
+      ),
+      timeTakenSeconds: 600,
+      attemptNumber: 1,
+      cooldownUntil: null,
+      badgeEarned: 'badge_002',
+    ),
+    // js_002 – Python (Bronze: 65%)
+    ResultModel(
+      resultID: 'result_004',
+      jobSeekerID: 'js_002',
+      testID: 'test_002',
+      score: 65.0,
+      isPassed: true,
+      startedAt: DateTime.now().subtract(const Duration(days: 5, hours: 4)),
+      completedAt: DateTime.now().subtract(
+        const Duration(days: 5, hours: 3, minutes: 50),
+      ),
+      timeTakenSeconds: 700,
+      attemptNumber: 1,
+      cooldownUntil: null,
+      badgeEarned: 'badge_003',
     ),
   ];
 
@@ -697,7 +921,8 @@ class DummyData {
       projectID: 'proj_003',
       jobSeekerID: 'js_003',
       projectTitle: 'REST API with Node.js',
-      projectDescription: 'A scalable REST API built with Express.js, MongoDB, and JWT authentication.',
+      projectDescription:
+          'A scalable REST API built with Express.js, MongoDB, and JWT authentication.',
       techStack: ['Node.js', 'Express', 'MongoDB'],
       projectURL: 'https://github.com/bilal/node_api',
       mediaFiles: [],
@@ -745,7 +970,8 @@ class DummyData {
       jobID: 'job_001',
       jobSeekerID: 'js_001',
       companyID: 'company_001',
-      coldEmail: 'I am a passionate Flutter developer with 2 years of experience...',
+      coldEmail:
+          'I am a passionate Flutter developer with 2 years of experience...',
       status: 'Pending',
     ),
   ];
@@ -757,7 +983,8 @@ class DummyData {
       companyID: 'company_001',
       jobSeekerID: 'js_001',
       rating: 4.5,
-      text: 'Great company culture and supportive management. Highly recommend!',
+      text:
+          'Great company culture and supportive management. Highly recommend!',
       sentiment: 'Positive',
     ),
     ReviewModel(
@@ -797,7 +1024,8 @@ class DummyData {
       taskID: 'task_003',
       jobSeekerID: 'js_001',
       title: 'Apply to 5 Jobs This Week',
-      description: 'Consistently applying to relevant positions increases your chance of landing interviews.',
+      description:
+          'Consistently applying to relevant positions increases your chance of landing interviews.',
       priority: 'High',
       isCompleted: false,
       aiGenerated: false,
@@ -806,28 +1034,29 @@ class DummyData {
 
   // ── Community Members (for My Community screen) ───────────────
   static List<Map<String, String>> get communityMembers => [
-        {
-          'id': 'js_002',
-          'name': 'Sara Khan',
-          'subtitle': 'Senior Developer',
-          'imageUrl': '',
-          'type': 'JobSeeker',
-        },
-        {
-          'id': 'company_001',
-          'name': 'TechNova Inc.',
-          'subtitle': 'FinTech',
-          'imageUrl': 'lib/Resources/Images/Profile_Images/Company_Logo.jpg',
-          'type': 'Company',
-        },
-        {
-          'id': 'js_001',
-          'name': 'Ahtisham Ahmed',
-          'subtitle': 'Flutter Developer',
-          'imageUrl': 'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
-          'type': 'JobSeeker',
-        },
-      ];
+    {
+      'id': 'js_002',
+      'name': 'Sara Khan',
+      'subtitle': 'Senior Developer',
+      'imageUrl': 'lib/Resources/Images/Profile_Images/Sara_Khan.jfif',
+      'type': 'JobSeeker',
+    },
+    {
+      'id': 'company_001',
+      'name': 'TechNova Inc.',
+      'subtitle': 'FinTech',
+      'imageUrl': 'lib/Resources/Images/Profile_Images/Company_Logo.jpg',
+      'type': 'Company',
+    },
+    {
+      'id': 'js_001',
+      'name': 'Ahtisham Ahmed',
+      'subtitle': 'Flutter Developer',
+      'imageUrl':
+          'lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg',
+      'type': 'JobSeeker',
+    },
+  ];
 
   // ── Helper: find by ID ────────────────────────────────────────
   static JobSeekerModel? findJobSeeker(String id) {

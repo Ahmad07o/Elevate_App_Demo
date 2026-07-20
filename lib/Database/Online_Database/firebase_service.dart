@@ -174,6 +174,92 @@ class FirebaseService {
     DummyData.jobs.removeWhere((j) => j.jobID == jobID);
   }
 
+  Future<Map<String, double>> getBestPassedScoresBySkill(String jobSeekerID) async {
+    await Future.delayed(_delay);
+    final passedResults = DummyData.results
+        .where((r) => r.jobSeekerID == jobSeekerID && r.isPassed)
+        .toList();
+
+    final bestScores = <String, double>{};
+    for (final result in passedResults) {
+      final test = DummyData.tests.firstWhere(
+        (t) => t.testID == result.testID,
+        orElse: () => TestModel(testID: '', skillID: '', testName: '', questions: []),
+      );
+      if (test.skillID.isNotEmpty) {
+        final currentBest = bestScores[test.skillID] ?? 0.0;
+        if (result.score > currentBest) {
+          bestScores[test.skillID] = result.score;
+        }
+      }
+    }
+    return bestScores;
+  }
+
+  Future<List<JobPostModel>> getRecommendedJobs(String jobSeekerID, {int limit = 10}) async {
+    await Future.delayed(_delay);
+    final passedScores = await getBestPassedScoresBySkill(jobSeekerID);
+    if (passedScores.isEmpty) {
+      return [];
+    }
+
+    final skillNames = <String>{};
+    for (final skillID in passedScores.keys) {
+      final skill = DummyData.skills.firstWhere(
+        (s) => s.skillID == skillID,
+        orElse: () => SkillModel(skillID: '', skillName: ''),
+      );
+      if (skill.skillName.isNotEmpty) {
+        skillNames.add(skill.skillName.toLowerCase());
+      }
+    }
+
+    final recommended = DummyData.jobs.where((job) {
+      if (job.isClosed) return false;
+      return job.requiredSkills.any((reqSkill) => skillNames.contains(reqSkill.toLowerCase()));
+    }).toList();
+
+    if (limit < recommended.length) {
+      return recommended.sublist(0, limit);
+    }
+    return recommended;
+  }
+
+  Future<List<JobPostModel>> getOtherPlatformJobs({List<String>? excludeJobIDs, int limit = 10}) async {
+    await Future.delayed(_delay);
+    final other = DummyData.jobs.where((job) {
+      if (job.isClosed) return false;
+      if (excludeJobIDs != null && excludeJobIDs.contains(job.jobID)) return false;
+      return true;
+    }).toList();
+    if (limit < other.length) {
+      return other.sublist(0, limit);
+    }
+    return other;
+  }
+
+  Future<List<JobPostModel>> getJobsForSkillTier(String skillID, String tier) async {
+    await Future.delayed(_delay);
+    final skill = DummyData.skills.firstWhere(
+      (s) => s.skillID == skillID,
+      orElse: () => SkillModel(skillID: '', skillName: ''),
+    );
+    if (skill.skillName.isEmpty) return [];
+
+    final skillName = skill.skillName.toLowerCase();
+    return DummyData.jobs.where((job) {
+      if (job.isClosed) return false;
+      return job.requiredSkills.any((reqSkill) => reqSkill.toLowerCase() == skillName);
+    }).toList();
+  }
+
+  static String tierForScore(double score) {
+    if (score >= 90) return 'Gold';
+    if (score >= 75) return 'Silver';
+    if (score >= 60) return 'Bronze';
+    return 'Bronze';
+  }
+
   Future<void> closeJob(String jobID) async {
     await Future.delayed(_shortDelay);
     final idx = DummyData.jobs.indexWhere((j) => j.jobID == jobID);

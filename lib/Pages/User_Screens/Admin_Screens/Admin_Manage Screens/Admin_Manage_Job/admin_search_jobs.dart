@@ -88,59 +88,12 @@ class _AdminSearchJobsState extends State<AdminSearchJobs> {
         value: SystemUiOverlayStyle.light,
         child: Column(
           children: [
-            Stack(
-              children: [
-                Stack(
-                  children: [
-                    Stack(
-              children: [
-                ElevateHeader(
-                  title: "Manage",
-                  subTitle: "Jobs",
-                  titleSize: 40,
-                  subtitleSize: 25,
-                ),
-                Positioned(
-                  top: 170,
-                  right: 120,
-                  child: TexxtButton(
-                    text: "Back",
-                    width: 120,
-                    height: 50,
-                    textSize: 12,
-                    textWeight: FontWeight.w500,
-                    textColor: const Color.fromARGB(255, 255, 255, 255),
-                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-                    borderColor: const Color(0xFF8B8B8B),
-                    borderRadius: 80,
-                    borderWidth: 1,
-                    onTap: () => Navigator.pop(context),
-                  ),
-                ),
-              ],
-            ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 250.0, top: 170),
-                      child: TextButtonGradient(
-                        text: "Dashboard",
-                        height: 50,
-                        width: 150,
-                        borderRadius: 25,
-                        buttonBackgroundColor: ElevateGradientColors.white,
-                        textColor: Colors.black,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => AdminManage(),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+            ElevateHeader(
+              title: "Manage",
+              subTitle: "Jobs",
+              titleSize: 35,
+              subtitleSize: 15,
+              showBackButton: true,
             ),
             Expanded(
               child: SingleChildScrollView(

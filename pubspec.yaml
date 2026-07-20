@@ -93,6 +93,10 @@ flutter:
     - lib/Resources/Images/Badges/bronze.png
     - lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg
     - lib/Resources/Images/Profile_Images/Company_Logo.jpg
+    - lib/Resources/Images/Profile_Images/Sara_Khan.jfif
+    - lib/Resources/Images/Profile_Images/Bilal_Raza.jfif
+    - lib/Resources/Images/Profile_Images/Soft_Genic.jfif
+    - lib/Resources/Images/Profile_Images/Cloud_Works.png
     - lib/Resources/Images/mock.png
     - lib/Resources/Images/mock2.png
     - lib/Resources/Icons/

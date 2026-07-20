@@ -6,7 +6,6 @@ import 'package:elevate_app/Pages/User_Screens/Admin_Screens/Admin_Manage%20Scre
 import 'package:elevate_app/Pages/User_Screens/Admin_Screens/Admin_Manage%20Screens/Admin_Manage_Company/admin_manage_company.dart';
 import 'package:elevate_app/Pages/User_Screens/Admin_Screens/Admin_Manage%20Screens/Admin_Manage_Job/admin_search_jobs.dart';
 import 'package:elevate_app/Pages/User_Screens/Admin_Screens/Admin_Manage%20Screens/Admin_Manage_Job_seeker/admin_manage_job_seeker.dart';
-import 'package:elevate_app/Pages/User_Screens/Admin_Screens/Admin_Manage%20Screens/Admin_Manage_Portfolio/admin_search_portfolio.dart';
 import 'package:elevate_app/Pages/User_Screens/Admin_Screens/Admin_Manage%20Screens/Admin_Manage_Skills/admin_skill_management.dart.dart';
 import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
 import 'package:flutter/material.dart';
@@ -23,32 +22,12 @@ class AdminManage extends StatelessWidget {
         color: const Color.fromARGB(255, 243, 243, 243),
         child: Column(
           children: [
-            Stack(
-              children: [
-                ElevateHeader(
-                  title: "Now It's",
-                  subTitle: "Your Time",
-                  titleSize: 40,
-                  subtitleSize: 25,
-                ),
-                Positioned(
-                  top: 170,
-                  right: 120,
-                  child: TexxtButton(
-                    text: "Back",
-                    width: 120,
-                    height: 50,
-                    textSize: 12,
-                    textWeight: FontWeight.w500,
-                    textColor: const Color.fromARGB(255, 255, 255, 255),
-                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-                    borderColor: const Color(0xFF8B8B8B),
-                    borderRadius: 80,
-                    borderWidth: 1,
-                    onTap: () => Navigator.pop(context),
-                  ),
-                ),
-              ],
+            ElevateHeader(
+              title: "Now It's",
+              subTitle: "Your Time",
+              titleSize: 35,
+              subtitleSize: 15,
+              showBackButton: true,
             ),
             Expanded(
               child: Padding(
@@ -150,25 +129,7 @@ class AdminManage extends StatelessWidget {
                           );
                         },
                       ),
-                      SizedBox(height: 20),
-                      ManageWhiteBlackFull(
-                        titleText: 'Manage',
-                        subtitleText: 'PORTFOLIOS',
-                        firstContainerWidth: 240,
-                        titleFontSize: 23,
-                        subtitleFontSize: 30,
-                        tileHeight: 100,
-                        lineHeight: 1,
-                        firstContainerColor: ElevateColor.white,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => AdminSearchPortfolio(),
-                            ),
-                          );
-                        },
-                      ),
+
                       SizedBox(height: 20),
                       ManageWhiteBlackFull(
                         titleText: 'Manage',
