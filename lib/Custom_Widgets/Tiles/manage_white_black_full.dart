@@ -67,43 +67,40 @@ class ManageWhiteBlackFull extends StatelessWidget {
     return Row(
       children: [
         // First Section
-        Container(
-          height: tileHeight,
-          width: firstContainerWidth,
-          padding:   EdgeInsets.only(left: 16),
-          decoration:   BoxDecoration(
-            color: firstContainerColor,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(18),
-              bottomLeft: Radius.circular(18),
+        Expanded(
+          child: Container(
+            height: tileHeight,
+            padding: const EdgeInsets.only(left: 16),
+            decoration: BoxDecoration(
+              color: firstContainerColor,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(18),
+                bottomLeft: Radius.circular(18),
+              ),
             ),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-
-              CustomText(
-                text: titleText,
-                fontSize: titleFontSize,
-                color: titleColor,
-                fontWeight: titleFontWeight,
-                lineHeight: lineHeight,
-                textAlign: TextAlign.left,
-              ),
-
-              SizedBox(height: sizedBetween),
-
-              CustomText(
-                text: subtitleText,
-                fontSize: subtitleFontSize,
-                color: subtitleColor,
-                fontWeight: subtitleFontWeight,
-                lineHeight: lineHeight,
-                textAlign: TextAlign.left,
-              ),
-
-            ],
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CustomText(
+                  text: titleText,
+                  fontSize: titleFontSize,
+                  color: titleColor,
+                  fontWeight: titleFontWeight,
+                  lineHeight: lineHeight,
+                  textAlign: TextAlign.left,
+                ),
+                SizedBox(height: sizedBetween),
+                CustomText(
+                  text: subtitleText,
+                  fontSize: subtitleFontSize,
+                  color: subtitleColor,
+                  fontWeight: subtitleFontWeight,
+                  lineHeight: lineHeight,
+                  textAlign: TextAlign.left,
+                ),
+              ],
+            ),
           ),
         ),
 

@@ -70,7 +70,7 @@ class _JobSeekerProfileScreenState
                 subTitle: "Account Control Center",
                 titleSize: 25,
                 subtitleSize: 15,
-                showBackButton: true,
+             
               ),
               Padding(
                 padding: const EdgeInsets.only(left: 10.0, right: 20),
