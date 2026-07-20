@@ -1,4 +1,5 @@
 import 'package:elevate_app/Custom_Widgets/Search_Bar/custom_search_bar.dart';
+import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
 import 'package:elevate_app/Custom_Widgets/Text/icon_text.dart';
 import 'package:elevate_app/Custom_Widgets/Tiles/user_Comment_tile.dart';
 import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
@@ -24,6 +25,28 @@ class _CompanyViewUserProfileState extends State<CompanyViewUserPost> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.only(bottom: 20.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TexxtButton(
+              text: "Back",
+              width: 120,
+              height: 50,
+              textSize: 12,
+              textWeight: FontWeight.w500,
+              textColor: const Color.fromARGB(255, 255, 255, 255),
+              backgroundColor: const Color.fromARGB(224, 114, 114, 114),
+              borderColor: const Color(0xFF8B8B8B),
+              borderRadius: 80,
+              borderWidth: 1,
+              onTap: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+      ),
+
       backgroundColor: ElevateColor.white,
       body: Padding(
         padding: const EdgeInsets.symmetric(vertical: 60, horizontal: 30),

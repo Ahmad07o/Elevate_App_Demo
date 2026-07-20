@@ -1,5 +1,6 @@
 // Fake  APi Cal
 import 'package:elevate_app/Custom_Widgets/Header/elevate_header.dart';
+import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
 import 'package:elevate_app/Custom_Widgets/Search_Bar/custom_search_bar.dart';
 import 'package:elevate_app/Custom_Widgets/Text/icon_text.dart';
 import 'package:elevate_app/Custom_Widgets/Tiles/job_compact_tile.dart';
@@ -156,11 +157,32 @@ class _OtherPlatformJobsState extends State<OtherPlatformJobs> {
         value: SystemUiOverlayStyle.light,
         child: Column(
           children: [
-            ElevateHeader(
-              title: "${widget.niche} Jobs",
-              subTitle: "Skill-verified positions worldwide",
-              titleSize: 30,
-              subtitleSize: 14,
+            Stack(
+              children: [
+                ElevateHeader(
+                  title: "${widget.niche} Jobs",
+                  subTitle: "Skill-verified positions worldwide",
+                  titleSize: 40,
+                  subtitleSize: 25,
+                ),
+                Positioned(
+                  top: 170,
+                  right: 120,
+                  child: TexxtButton(
+                    text: "Back",
+                    width: 120,
+                    height: 50,
+                    textSize: 12,
+                    textWeight: FontWeight.w500,
+                    textColor: const Color.fromARGB(255, 255, 255, 255),
+                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
+                    borderColor: const Color(0xFF8B8B8B),
+                    borderRadius: 80,
+                    borderWidth: 1,
+                    onTap: () => Navigator.pop(context),
+                  ),
+                ),
+              ],
             ),
 
             Expanded(
@@ -266,16 +288,8 @@ class _OtherPlatformJobsState extends State<OtherPlatformJobs> {
 }
 
 /*
-import 'package:elevate_app/Custom_Widgets/Header/elevate_header.dart';
-import 'package:elevate_app/Custom_Widgets/Search_Bar/custom_search_bar.dart';
-import 'package:elevate_app/Custom_Widgets/Text/icon_text.dart';
-import 'package:elevate_app/Custom_Widgets/Tiles/job_compact_tile.dart';
-import 'package:elevate_app/Custom_Widgets/Tiles/platform_filter_chip.dart';
 import 'package:elevate_app/Data_Model_Classes/api_job_model.dart';
-import 'package:elevate_app/Pages/User_Screens/Job_Seeker_Screens/Job_Seeker_Jobs_Screens/job_selection.dart';
 import 'package:elevate_app/Services/job_service.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 class OtherPlatformJobs extends StatefulWidget {
   final String niche;
@@ -372,11 +386,32 @@ class _OtherPlatformJobsState extends State<OtherPlatformJobs> {
         child: Column(
           children: [
             /// HEADER (same as fake UI)
-            ElevateHeader(
-              title: "${widget.niche} Jobs",
-              subTitle: "Skill-verified positions worldwide",
-              titleSize: 30,
-              subtitleSize: 14,
+            Stack(
+              children: [
+                ElevateHeader(
+                  title: "${widget.niche} Jobs",
+                  subTitle: "Skill-verified positions worldwide",
+                  titleSize: 40,
+                  subtitleSize: 25,
+                ),
+                Positioned(
+                  top: 170,
+                  right: 120,
+                  child: TexxtButton(
+                    text: "Back",
+                    width: 120,
+                    height: 50,
+                    textSize: 12,
+                    textWeight: FontWeight.w500,
+                    textColor: const Color.fromARGB(255, 255, 255, 255),
+                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
+                    borderColor: const Color(0xFF8B8B8B),
+                    borderRadius: 80,
+                    borderWidth: 1,
+                    onTap: () => Navigator.pop(context),
+                  ),
+                ),
+              ],
             ),
 
             Expanded(

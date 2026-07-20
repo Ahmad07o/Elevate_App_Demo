@@ -1,4 +1,5 @@
 import 'package:elevate_app/Pages/User_Screens/Company_Screens/Company_Posts_Screens/company_upload_job_screen.dart';
+import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
 import 'package:elevate_app/Pages/User_Screens/Company_Screens/Company_Posts_Screens/show_applied_candidates_screen.dart';
 import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
 import 'package:flutter/material.dart';
@@ -75,6 +76,28 @@ class _CompanyPostedJobsScreenState extends State<CompanyPostedJobsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.only(bottom: 20.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TexxtButton(
+              text: "Back",
+              width: 120,
+              height: 50,
+              textSize: 12,
+              textWeight: FontWeight.w500,
+              textColor: const Color.fromARGB(255, 255, 255, 255),
+              backgroundColor: const Color.fromARGB(224, 114, 114, 114),
+              borderColor: const Color(0xFF8B8B8B),
+              borderRadius: 80,
+              borderWidth: 1,
+              onTap: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+      ),
+
       backgroundColor: const Color(0xFFF4F4F4),
 
       body: SafeArea(

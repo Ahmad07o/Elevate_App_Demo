@@ -1,4 +1,5 @@
 import 'package:elevate_app/Custom_Widgets/Tiles/skill_card.dart';
+import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
 import 'package:flutter/material.dart';
 import 'package:elevate_app/Custom_Widgets/Header/elevate_header.dart';
 /*
@@ -36,12 +37,33 @@ class _AllTrendingSkillsScreenState extends State<AllTrendingSkillsScreen> {
 
       body: Column(
         children: [
-          const ElevateHeader(
-            title: "Hot Skills",
-            subTitle: "Practice the skills shaping the tech market",
-            titleSize: 35,
-            subtitleSize: 15,
-          ),
+          Stack(
+              children: [
+                ElevateHeader(
+                  title: "Hot Skills",
+                  subTitle: "Practice the skills shaping the tech market",
+                  titleSize: 40,
+                  subtitleSize: 25,
+                ),
+                Positioned(
+                  top: 170,
+                  right: 120,
+                  child: TexxtButton(
+                    text: "Back",
+                    width: 120,
+                    height: 50,
+                    textSize: 12,
+                    textWeight: FontWeight.w500,
+                    textColor: const Color.fromARGB(255, 255, 255, 255),
+                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
+                    borderColor: const Color(0xFF8B8B8B),
+                    borderRadius: 80,
+                    borderWidth: 1,
+                    onTap: () => Navigator.pop(context),
+                  ),
+                ),
+              ],
+            ),
 
           Expanded(
             child: /* skills.isEmpty
@@ -97,12 +119,33 @@ class _AllTrendingSkillsScreenState extends State<AllTrendingSkillsScreen> {
     return SafeArea(
       child: Column(
         children: [
-          const ElevateHeader(
-            title: "Hot Skills",
-            subTitle: "Practice the skills shaping the tech market",
-            titleSize: 35,
-            subtitleSize: 15,
-          ),
+          Stack(
+              children: [
+                ElevateHeader(
+                  title: "Hot Skills",
+                  subTitle: "Practice the skills shaping the tech market",
+                  titleSize: 40,
+                  subtitleSize: 25,
+                ),
+                Positioned(
+                  top: 170,
+                  right: 120,
+                  child: TexxtButton(
+                    text: "Back",
+                    width: 120,
+                    height: 50,
+                    textSize: 12,
+                    textWeight: FontWeight.w500,
+                    textColor: const Color.fromARGB(255, 255, 255, 255),
+                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
+                    borderColor: const Color(0xFF8B8B8B),
+                    borderRadius: 80,
+                    borderWidth: 1,
+                    onTap: () => Navigator.pop(context),
+                  ),
+                ),
+              ],
+            ),
 
           Expanded(
             child: ListView.builder(
