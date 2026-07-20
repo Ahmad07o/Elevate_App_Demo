@@ -20,13 +20,33 @@ import 'package:flutter/services.dart';
         └── Container (height: infinity, color: white)
             └── SingleChildScrollView
                 └── Column
-                    ElevateHeader(
-                      title: "",
-                      subTitle: "",
-                      titleSize: 40,
-                      subtitleSize: 25,
-                      showBackButton: true,
-                    ),
+                    ├── Stack(
+              children: [
+                ElevateHeader(
+                  title: "",
+                  subTitle: "",
+                  titleSize: 40,
+                  subtitleSize: 25,
+                ),
+                Positioned(
+                  top: 170,
+                  right: 120,
+                  child: TexxtButton(
+                    text: "Back",
+                    width: 120,
+                    height: 50,
+                    textSize: 12,
+                    textWeight: FontWeight.w500,
+                    textColor: const Color.fromARGB(255, 255, 255, 255),
+                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
+                    borderColor: const Color(0xFF8B8B8B),
+                    borderRadius: 80,
+                    borderWidth: 1,
+                    onTap: () => Navigator.pop(context),
+                  ),
+                ),
+              ],
+            )
                     ├── Padding
                     │   └── UserDescription (imageURL, name, shortDescription, stats)
                     └── Padding
@@ -85,12 +105,16 @@ class CompanyViewAppliedCandidateProfileScreen extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                ElevateHeader(
-                  title: "User Digital Identity",
-                  subTitle: "Account Control Center",
-                  titleSize: 40,
-                  subtitleSize: 25,
-                  showBackButton: true,
+                Stack(
+                  children: [
+                    ElevateHeader(
+                      title: "User Digital Identity",
+                      subTitle: "Account Control Center",
+                      titleSize: 25,
+                      subtitleSize: 20,
+                      showBackButton: true,
+                    ),
+                  ],
                 ),
                 Padding(
                   padding: const EdgeInsets.only(left: 10.0, right: 20),
@@ -261,8 +285,7 @@ class CompanyViewAppliedCandidateProfileScreen extends StatelessWidget {
                           UserSkill(
                             title: 'Java Development',
                             subtitle: 'Experienced Coding',
-                            imagePath:
-                                'lib/Resources/Images/Coding_Badges/Pure/pure_hard.png',
+                            imagePath: 'lib/Resources/Images/Badges/gold.png',
                             year: '2025',
                           ),
 
@@ -270,8 +293,7 @@ class CompanyViewAppliedCandidateProfileScreen extends StatelessWidget {
                           UserSkill(
                             title: 'Python',
                             subtitle: 'Experienced Coding',
-                            imagePath:
-                                'lib/Resources/Images/Coding_Badges/Vibe/vibe_hard.png',
+                            imagePath: 'lib/Resources/Images/Badges/silver.png',
                             year: '2025',
                           ),
                         ],

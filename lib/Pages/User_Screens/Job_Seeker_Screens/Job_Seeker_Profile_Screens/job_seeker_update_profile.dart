@@ -119,7 +119,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
             Expanded(
               child: SingleChildScrollView(
                 child: Padding(
-                  padding: const EdgeInsets.only(left: 40),
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -162,7 +162,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
                       ),
                       SizedBox(height: 10),
                       Container(
-                        width: 350,
+                        width: double.infinity,
                         height: 40,
                         decoration: BoxDecoration(
                           color: Colors.transparent,
@@ -195,7 +195,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
                       ),
                       SizedBox(height: 10),
                       Container(
-                        width: 350,
+                        width: double.infinity,
                         height: 200,
                         decoration: BoxDecoration(
                           color: Colors.transparent,
@@ -228,7 +228,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
                       ),
                       SizedBox(height: 10),
                       Container(
-                        width: 350,
+                        width: double.infinity,
                         height: 40,
                         decoration: BoxDecoration(
                           color: Colors.transparent,
@@ -261,7 +261,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
                       ),
                       SizedBox(height: 10),
                       Container(
-                        width: 350,
+                        width: double.infinity,
                         height: 40,
                         decoration: BoxDecoration(
                           color: Colors.transparent,
@@ -294,7 +294,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
                             fontWeight: FontWeight.w500,
                             textAlign: TextAlign.left,
                           ),
-                          SizedBox(width: 240),
+                          const Spacer(),
                           GestureDetector(
                             onTap: () => setState(
                               () => eduList.add([
@@ -321,7 +321,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
                       ),
                       for (int i = 0; i < eduList.length; i++)
                         Container(
-                          width: 350,
+                          width: double.infinity,
                           margin: const EdgeInsets.only(top: 10),
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
@@ -383,7 +383,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
                                 onTap: () =>
                                     setState(() => eduList.removeAt(i)),
                                 text: "Delete",
-                                width: 350,
+                                width: double.infinity,
                                 textColor: Colors.white,
                                 iconColor: Colors.white,
                                 iconData: Icons.delete,
@@ -413,7 +413,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
                             fontWeight: FontWeight.w500,
                             textAlign: TextAlign.left,
                           ),
-                          const SizedBox(width: 185),
+                          const Spacer(),
                           GestureDetector(
                             onTap: () => setState(
                               () => expList.add([
@@ -442,7 +442,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
 
                       for (int i = 0; i < expList.length; i++)
                         Container(
-                          width: 350,
+                          width: double.infinity,
                           margin: const EdgeInsets.only(top: 10),
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
@@ -536,7 +536,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
                                 onTap: () =>
                                     setState(() => expList.removeAt(i)),
                                 text: "Delete",
-                                width: 350,
+                                width: double.infinity,
                                 textColor: Colors.white,
                                 iconColor: Colors.white,
                                 iconData: Icons.delete,
@@ -569,7 +569,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
                               height: 50,
                               textSize: 14,
                               borderRadius: 50,
-                              width: 350,
+                              width: double.infinity,
                               textWeight: FontWeight.w400,
                               onTap: () async {
                                 final notifier = ref.read(
@@ -610,7 +610,7 @@ class _State extends ConsumerState<JobSeekerUpdateProfile> {
                       const SizedBox(height: 30),
                       TexxtButton(
                         text: "Cancel",
-                        width: 350,
+                        width: double.infinity,
                         height: 50,
                         textSize: 14,
                         textWeight: FontWeight.w400,

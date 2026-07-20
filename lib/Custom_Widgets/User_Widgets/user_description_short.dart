@@ -32,7 +32,9 @@ class UserDescriptionShort extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             image: DecorationImage(
-              image: AssetImage(imageURL),
+              image: imageURL.startsWith('http')
+                  ? NetworkImage(imageURL)
+                  : AssetImage(imageURL) as ImageProvider,
               fit: BoxFit.cover,
             ),
           ),

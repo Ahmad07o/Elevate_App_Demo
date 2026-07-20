@@ -27,7 +27,6 @@ class AdminManage extends StatelessWidget {
               subTitle: "Your Time",
               titleSize: 35,
               subtitleSize: 15,
-              showBackButton: true,
             ),
             Expanded(
               child: Padding(

@@ -25,12 +25,16 @@ class CompanyProfile extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                ElevateHeader(
-                  title: "Your Digital Identity",
-                  subTitle: "Account Control Center",
-                  titleSize: 40,
-                  subtitleSize: 25,
-                  showBackButton: true,
+                Stack(
+                  children: [
+                    ElevateHeader(
+                      title: "Your Digital Identity",
+                      subTitle: "Account Control Center",
+                      titleSize: 25,
+                      subtitleSize: 20,
+                      showBackButton: true,
+                    ),
+                  ],
                 ),
                 Padding(
                   padding: const EdgeInsets.only(left: 10.0, right: 20),
@@ -55,6 +59,7 @@ class CompanyProfile extends StatelessWidget {
 
                     children: [
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           CustomText(
                             text: "ABOUT US",
@@ -64,7 +69,6 @@ class CompanyProfile extends StatelessWidget {
                             textAlign: TextAlign.left,
                             lineHeight: 1.0,
                           ),
-                          SizedBox(width: 75),
                           IconTextButton(
                             text: "UPDATE PROFILE",
                             iconTextSpacing: 5,

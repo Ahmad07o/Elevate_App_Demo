@@ -1,14 +1,14 @@
 import 'package:elevate_app/Custom_Widgets/Header/elevate_header.dart';
 import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
 import 'package:elevate_app/Custom_Widgets/Tiles/PortfolioCard.dart';
+import 'package:elevate_app/Pages/User_Screens/Company_Screens/Company_Dashboard_Screens/company_portfolio_check_des.dart';
 import 'package:flutter/material.dart';
 
 class CompanyPortfolioCheck extends StatefulWidget {
   const CompanyPortfolioCheck({super.key});
 
   @override
-  State<CompanyPortfolioCheck> createState() =>
-      _CompanyPortfolioCheckState();
+  State<CompanyPortfolioCheck> createState() => _CompanyPortfolioCheckState();
 }
 
 class _CompanyPortfolioCheckState extends State<CompanyPortfolioCheck> {
@@ -95,12 +95,16 @@ class _CompanyPortfolioCheckState extends State<CompanyPortfolioCheck> {
       body: SafeArea(
         child: Column(
           children: [
-            ElevateHeader(
-              title: "MOIZ PORTFOLIO",
-              subTitle: "Showcasing your proven technical abilities",
-              titleSize: 40,
-              subtitleSize: 25,
-              showBackButton: true,
+            Stack(
+              children: [
+                ElevateHeader(
+                  title: "MOIZ PORTFOLIO",
+                  subTitle: "Showcasing your proven technical abilities",
+                  titleSize: 25,
+                  subtitleSize: 15,
+                  showBackButton: true,
+                ),
+              ],
             ),
 
             Expanded(
@@ -128,6 +132,15 @@ class _CompanyPortfolioCheckState extends State<CompanyPortfolioCheck> {
                         title: item["title"]!,
                         description: item["desc"]!,
                         role: item["role"]!,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const CompanyPortfolioCheckDes(),
+                            ),
+                          );
+                        },
                       ),
                     ),
                   );

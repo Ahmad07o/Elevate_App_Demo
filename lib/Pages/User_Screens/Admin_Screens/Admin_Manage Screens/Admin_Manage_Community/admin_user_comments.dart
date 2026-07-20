@@ -62,47 +62,50 @@ class _AdminUserCommentsState extends State<AdminUserComments> {
       backgroundColor: const Color(0xFFF3F3F3),
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
-        child: Column(
-          children: [
-            ElevateHeader(
-              title: "${widget.authorName}'s",
-              subTitle: "Comments",
-              titleSize: 28,
-              subtitleSize: 20,
-              showBackButton: true,
-            ),
-            Expanded(
-              child: isLoading
-                  ? const Center(
-                      child: CircularProgressIndicator(color: Colors.black),
-                    )
-                  : comments.isEmpty
-                      ? const Center(
-                          child: CustomText(
-                            text: "No comments on this post yet.",
-                            fontSize: 15,
-                            color: ElevateColor.gray,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        )
-                      : SingleChildScrollView(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Column(
-                            children: comments.map((comment) {
-                              return AdminCommentTile(
-                                title: "",
-                                text: comment.commentText,
-                                imageURL:
-                                    "lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg",
-                                name: comment.authorName,
-                                shortDescription: "Commenter",
-                                onTap: () => deleteComment(comment),
-                              );
-                            }).toList(),
-                          ),
+        child: Padding(
+          padding: const EdgeInsets.all(30.0),
+          child: Column(
+            children: [
+              ElevateHeader(
+                title: "${widget.authorName}'s",
+                subTitle: "Comments",
+                titleSize: 28,
+                subtitleSize: 20,
+                showBackButton: true,
+              ),
+              Expanded(
+                child: isLoading
+                    ? const Center(
+                        child: CircularProgressIndicator(color: Colors.black),
+                      )
+                    : comments.isEmpty
+                    ? const Center(
+                        child: CustomText(
+                          text: "No comments on this post yet.",
+                          fontSize: 15,
+                          color: ElevateColor.gray,
+                          fontWeight: FontWeight.w500,
                         ),
-            ),
-          ],
+                      )
+                    : SingleChildScrollView(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Column(
+                          children: comments.map((comment) {
+                            return AdminCommentTile(
+                              title: "",
+                              text: comment.commentText,
+                              imageURL:
+                                  "lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg",
+                              name: comment.authorName,
+                              shortDescription: "Commenter",
+                              onTap: () => deleteComment(comment),
+                            );
+                          }).toList(),
+                        ),
+                      ),
+              ),
+            ],
+          ),
         ),
       ),
     );

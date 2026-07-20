@@ -139,51 +139,59 @@ class UserPost extends StatelessWidget {
 
                 // Like + comment row — now owned by the card, driven by
                 // this post's own data only.
-                Row(
-                  children: [
-                    IconButton(
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
-                      icon: Icon(
-                        isLiked ? Icons.favorite : Icons.favorite_border,
-                        color: isLiked ? Colors.red : Colors.grey,
-                        size: 22,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    children: [
+                      Row(
+                        children: [
+                          IconButton(
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                            icon: Icon(
+                              isLiked ? Icons.favorite : Icons.favorite_border,
+                              color: isLiked ? Colors.red : Colors.grey,
+                              size: 22,
+                            ),
+                            onPressed: onLikeTap,
+                          ),
+                          const SizedBox(width: 6),
+                          CustomText(
+                            text: "$likeCount likes",
+                            fontSize: 13,
+                            color: ElevateColor.gray,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          const SizedBox(width: 16),
+                          const Icon(
+                            Icons.chat_bubble_outline,
+                            size: 18,
+                            color: Colors.grey,
+                          ),
+                          const SizedBox(width: 6),
+                          CustomText(
+                            text: "$commentCount",
+                            fontSize: 13,
+                            color: ElevateColor.gray,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ],
                       ),
-                      onPressed: onLikeTap,
-                    ),
-                    const SizedBox(width: 6),
-                    CustomText(
-                      text: "$likeCount likes",
-                      fontSize: 13,
-                      color: ElevateColor.gray,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    const SizedBox(width: 16),
-                    const Icon(
-                      Icons.chat_bubble_outline,
-                      size: 18,
-                      color: Colors.grey,
-                    ),
-                    const SizedBox(width: 6),
-                    CustomText(
-                      text: "$commentCount",
-                      fontSize: 13,
-                      color: ElevateColor.gray,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    const Spacer(),
-                    TexxtButton(
-                      text: "View comments",
-                      textSize: 12,
-                      textWeight: FontWeight.bold,
-                      textColor: ElevateColor.whitegray,
-                      backgroundColor: const Color.fromARGB(255, 240, 240, 240),
-                      width: 140,
-                      height: 36,
-                      borderRadius: 20,
-                      onTap: onCommentsTap,
-                    ),
-                  ],
+                      const SizedBox(width: 10),
+                      TexxtButton(
+                        text: "View comments",
+                        textSize: 12,
+                        textWeight: FontWeight.bold,
+                        textColor: ElevateColor.whitegray,
+                        backgroundColor: const Color.fromARGB(255, 240, 240, 240),
+                        paddingLeft: 15,
+                        paddingRight: 15,
+                        height: 36,
+                        borderRadius: 20,
+                        onTap: onCommentsTap,
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

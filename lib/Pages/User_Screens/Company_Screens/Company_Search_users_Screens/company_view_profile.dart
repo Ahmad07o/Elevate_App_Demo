@@ -29,12 +29,16 @@ class CompanyViewProfile extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                ElevateHeader(
-                  title: "User Digital Identity",
-                  subTitle: "Account Control Center",
-                  titleSize: 40,
-                  subtitleSize: 25,
-                  showBackButton: true,
+                Stack(
+                  children: [
+                    ElevateHeader(
+                      title: "User Digital Identity",
+                      subTitle: "Account Control Center",
+                      titleSize: 25,
+                      subtitleSize: 20,
+                      showBackButton: true,
+                    ),
+                  ],
                 ),
                 Padding(
                   padding: const EdgeInsets.only(left: 10.0, right: 20),
@@ -205,8 +209,7 @@ class CompanyViewProfile extends StatelessWidget {
                           UserSkill(
                             title: 'Java Development',
                             subtitle: 'Experienced Coding',
-                            imagePath:
-                                'lib/Resources/Images/Coding_Badges/Pure/pure_hard.png',
+                            imagePath: 'lib/Resources/Images/Badges/gold.png',
                             year: '2025',
                           ),
 
@@ -214,8 +217,7 @@ class CompanyViewProfile extends StatelessWidget {
                           UserSkill(
                             title: 'Python',
                             subtitle: 'Experienced Coding',
-                            imagePath:
-                                'lib/Resources/Images/Coding_Badges/Vibe/vibe_hard.png',
+                            imagePath: 'lib/Resources/Images/Badges/silver.png',
                             year: '2025',
                           ),
                         ],
@@ -262,7 +264,7 @@ class CompanyViewProfile extends StatelessWidget {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => PortfolioScreen(userName: "Muhammad Ahtisham"),
+                              builder: (context) => PortfolioScreen(),
                             ),
                           );
                         },

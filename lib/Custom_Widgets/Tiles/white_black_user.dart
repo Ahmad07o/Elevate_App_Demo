@@ -48,29 +48,30 @@ class WhiteBlackUser extends StatelessWidget {
     return Row(
       children: [
         // First Section
-        Container(
-          height: tileHeight,
-          width: firstContainerWidth,
-          padding: EdgeInsets.only(left: 16),
-          decoration: BoxDecoration(
-            color: ElevateColor.white,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(18),
-              bottomLeft: Radius.circular(18),
+        Expanded(
+          child: Container(
+            height: tileHeight,
+            padding: EdgeInsets.only(left: 16),
+            decoration: BoxDecoration(
+              color: ElevateColor.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(18),
+                bottomLeft: Radius.circular(18),
+              ),
+              border: Border.all(color: Colors.black.withAlpha(50),)
             ),
-            border: Border.all(color: Colors.black.withAlpha(50),)
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                UserDescriptionShort(
-                  imageURL: imageURL,
-                  name: name,
-                  shortDescription: shortDescription,
-                ),
-              ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  UserDescriptionShort(
+                    imageURL: imageURL,
+                    name: name,
+                    shortDescription: shortDescription,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

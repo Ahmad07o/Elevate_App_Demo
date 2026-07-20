@@ -138,7 +138,7 @@ class UserCommunityExploreScreenState
             iconColor: const Color(0xFF1C1C3A),
             controller: searchController,
             onChanged: onSearchChanged,
-            width: 350,
+            width: double.infinity,
           ),
           const SizedBox(height: 30),
 

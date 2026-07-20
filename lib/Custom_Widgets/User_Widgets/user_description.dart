@@ -57,7 +57,9 @@ class UserDescription extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               image: DecorationImage(
-                image: NetworkImage(imageURL),
+                image: imageURL.startsWith('http')
+                    ? NetworkImage(imageURL)
+                    : AssetImage(imageURL) as ImageProvider,
                 fit: BoxFit.cover,
               ),
             ),
@@ -84,54 +86,58 @@ class UserDescription extends StatelessWidget {
                   textAlign: TextAlign.left,
                 ),
                 SizedBox(height: 10),
-                Row(
-                  children: [
-                    // Skill Column
-                    Column(
-                      children: [
-                        CustomText(
-                          text: skills.toString(),
-                          fontSize: 15,
-                          lineHeight: 1,
-                          fontWeight: FontWeight.w600,
-                          color: ElevateColor.gray,
-                        ),
-                        CustomText(text: "SKILLS", fontSize: 10),
-                      ],
-                    ),
-                    SizedBox(width: 20),
-                    Container(width: 1, height: 35, color: ElevateColor.gray),
-                    SizedBox(width: 20),
-                    // Followers Column
-                    Column(
-                      children: [
-                        CustomText(
-                          text: followers.toString(),
-                          fontSize: 15,
-                          lineHeight: 1,
-                          fontWeight: FontWeight.w600,
-                          color: ElevateColor.gray,
-                        ),
-                        CustomText(text: "Followers", fontSize: 10),
-                      ],
-                    ),
-                    SizedBox(width: 20),
-                    Container(width: 1, height: 35, color: ElevateColor.gray),
-                    SizedBox(width: 20),
-                    // Following Column
-                    Column(
-                      children: [
-                        CustomText(
-                          text: followings.toString(),
-                          fontSize: 15,
-                          lineHeight: 1,
-                          fontWeight: FontWeight.w600,
-                          color: ElevateColor.gray,
-                        ),
-                        CustomText(text: "Following", fontSize: 10),
-                      ],
-                    ),
-                  ],
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    children: [
+                      // Skill Column
+                      Column(
+                        children: [
+                          CustomText(
+                            text: skills.toString(),
+                            fontSize: 15,
+                            lineHeight: 1,
+                            fontWeight: FontWeight.w600,
+                            color: ElevateColor.gray,
+                          ),
+                          CustomText(text: "SKILLS", fontSize: 10),
+                        ],
+                      ),
+                      SizedBox(width: 20),
+                      Container(width: 1, height: 35, color: ElevateColor.gray),
+                      SizedBox(width: 20),
+                      // Followers Column
+                      Column(
+                        children: [
+                          CustomText(
+                            text: followers.toString(),
+                            fontSize: 15,
+                            lineHeight: 1,
+                            fontWeight: FontWeight.w600,
+                            color: ElevateColor.gray,
+                          ),
+                          CustomText(text: "Followers", fontSize: 10),
+                        ],
+                      ),
+                      SizedBox(width: 20),
+                      Container(width: 1, height: 35, color: ElevateColor.gray),
+                      SizedBox(width: 20),
+                      // Following Column
+                      Column(
+                        children: [
+                          CustomText(
+                            text: followings.toString(),
+                            fontSize: 15,
+                            lineHeight: 1,
+                            fontWeight: FontWeight.w600,
+                            color: ElevateColor.gray,
+                          ),
+                          CustomText(text: "Following", fontSize: 10),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

@@ -42,12 +42,16 @@ class _UpdateCompanyProfileState extends State<UpdateCompanyProfile> {
         value: SystemUiOverlayStyle.light,
         child: Column(
           children: [
-            ElevateHeader(
-              title: "Smarter Way to Grow",
-              subTitle: "Your journey to success starts here",
-              titleSize: 40,
-              subtitleSize: 25,
-              showBackButton: true,
+            Stack(
+              children: [
+                ElevateHeader(
+                  title: "Smarter Way to Grow",
+                  subTitle: "Your journey to success starts here",
+                  titleSize: 25,
+                  subtitleSize: 20,
+                  showBackButton: true,
+                ),
+              ],
             ),
             Expanded(
               child: Padding(

@@ -1,4 +1,4 @@
-import "package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart";
+
 import "package:elevate_app/Custom_Widgets/Header/elevate_header.dart";
 import "package:elevate_app/Custom_Widgets/Text/custom_text.dart";
 import "package:elevate_app/Custom_Widgets/User_Widgets/user_description.dart";
@@ -29,6 +29,8 @@ class AdminViewCompany extends StatelessWidget {
                     ElevateHeader(
                       title: "Identity Center",
                       subTitle: "Account Control Center",
+                      titleSize: 35,
+                      subtitleSize: 15,
                       showBackButton: true,
                     ),
                 Padding(
@@ -40,7 +42,7 @@ class AdminViewCompany extends StatelessWidget {
                     name: company.companyName,
                     shortDescription: company.industry.isNotEmpty
                         ? company.industry
-                        : "Company",
+                        : "Not added",
                     skills: 0,
                     followers: company.followersCount,
                     followings: 0,
@@ -67,7 +69,7 @@ class AdminViewCompany extends StatelessWidget {
                       CustomText(
                         text: company.description.isNotEmpty
                             ? company.description
-                            : "No description provided.",
+                            : "Not added",
                         fontSize: 13,
                         color: ElevateColor.whitegray,
                         fontWeight: FontWeight.w400,
@@ -98,7 +100,7 @@ class AdminViewCompany extends StatelessWidget {
                           CustomText(
                             text: company.companyStrengthList.isNotEmpty
                                 ? company.companyStrengthList.join(" • ")
-                                : "No strengths listed yet.",
+                                : "Not added",
                             fontSize: 12,
                             color: ElevateColor.lightgray,
                             fontWeight: FontWeight.w400,
@@ -119,7 +121,7 @@ class AdminViewCompany extends StatelessWidget {
                           CustomText(
                             text: company.companyWeaknessList.isNotEmpty
                                 ? company.companyWeaknessList.join(" • ")
-                                : "No weaknesses listed yet.",
+                                : "Not added",
                             fontSize: 12,
                             color: ElevateColor.lightgray,
                             fontWeight: FontWeight.w400,

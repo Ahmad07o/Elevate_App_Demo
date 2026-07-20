@@ -93,14 +93,16 @@ class IconTextButton extends StatelessWidget {
             children: [
               Icon(iconData, size: iconSize, color: iconColor), // icon created inside
               SizedBox(width: iconTextSpacing),
-              CustomText(
-                text: text,
-                fontSize: textSize,
-                color: textColor,
-                fontWeight: textWeight,
-                lineHeight: lineHeight,
-                textAlign: textAlign,
-                maxLines: maxLines,
+              Flexible(
+                child: CustomText(
+                  text: text,
+                  fontSize: textSize,
+                  color: textColor,
+                  fontWeight: textWeight,
+                  lineHeight: lineHeight,
+                  textAlign: textAlign,
+                  maxLines: maxLines ?? 1,
+                ),
               ),
             ],
           ),

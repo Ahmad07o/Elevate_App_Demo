@@ -68,7 +68,7 @@ class _JobSeekerProfileScreenState
               ElevateHeader(
                 title: "Your Digital Identity",
                 subTitle: "Account Control Center",
-                titleSize: 30,
+                titleSize: 25,
                 subtitleSize: 15,
                 showBackButton: true,
               ),
@@ -91,68 +91,72 @@ class _JobSeekerProfileScreenState
               Padding(
                 padding: const EdgeInsets.symmetric(
                   vertical: 30,
-                  horizontal: 40,
+                  horizontal: 20,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        CustomText(
-                          text: "ABOUT ME",
-                          fontSize: 20,
-                          color: ElevateColor.lightgray,
-                          fontWeight: FontWeight.bold,
-                          textAlign: TextAlign.left,
-                          lineHeight: 1.0,
-                        ),
-                        const Spacer(),
-                        IconTextButton(
-                          text: "Requests",
-                          iconData: Icons.person_add_alt_1_outlined,
-                          backgroundColor: ElevateColor.white,
-                          iconColor: ElevateColor.lightgray,
-                          textColor: ElevateColor.gray,
-                          textWeight: FontWeight.bold,
-                          borderColor: ElevateColor.gray,
-                          borderRadius: 50,
-                          textSize: 12,
-                          height: 50,
-                          width: 130,
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              SlideLeftRoute(
-                                page: const JobSeekerFollowRequests(),
-                              ),
-                            );
-                            loadUser();
-                          },
-                        ),
-                        const SizedBox(width: 10),
-                        IconTextButton(
-                          text: "Update Profile",
-                          iconData: Icons.settings,
-                          backgroundColor: ElevateColor.white,
-                          iconColor: ElevateColor.lightgray,
-                          textColor: ElevateColor.gray,
-                          textWeight: FontWeight.bold,
-                          borderColor: ElevateColor.gray,
-                          borderRadius: 50,
-                          textSize: 12,
-                          height: 50,
-                          width: 150,
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              SlideLeftRoute(
-                                page: const JobSeekerUpdateProfile(),
-                              ),
-                            );
-                            loadUser();
-                          },
-                        ),
-                      ],
+                    CustomText(
+                      text: "ABOUT ME",
+                      fontSize: 20,
+                      color: ElevateColor.lightgray,
+                      fontWeight: FontWeight.bold,
+                      textAlign: TextAlign.left,
+                      lineHeight: 1.0,
+                    ),
+                    const SizedBox(height: 10),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Row(
+                        children: [
+                          IconTextButton(
+                            text: "Requests",
+                            iconData: Icons.person_add_alt_1_outlined,
+                            backgroundColor: ElevateColor.white,
+                            iconColor: ElevateColor.lightgray,
+                            textColor: ElevateColor.gray,
+                            textWeight: FontWeight.bold,
+                            borderColor: ElevateColor.gray,
+                            borderRadius: 50,
+                            textSize: 12,
+                            height: 40,
+                            width: 120,
+                            onTap: () async {
+                              await Navigator.push(
+                                context,
+                                SlideLeftRoute(
+                                  page: const JobSeekerFollowRequests(),
+                                ),
+                              );
+                              loadUser();
+                            },
+                          ),
+                          const SizedBox(width: 10),
+                          IconTextButton(
+                            text: "Update Profile",
+                            iconData: Icons.settings,
+                            backgroundColor: ElevateColor.white,
+                            iconColor: ElevateColor.lightgray,
+                            textColor: ElevateColor.gray,
+                            textWeight: FontWeight.bold,
+                            borderColor: ElevateColor.gray,
+                            borderRadius: 50,
+                            textSize: 12,
+                            height: 40,
+                            width: 140,
+                            onTap: () async {
+                              await Navigator.push(
+                                context,
+                                SlideLeftRoute(
+                                  page: const JobSeekerUpdateProfile(),
+                                ),
+                              );
+                              loadUser();
+                            },
+                          ),
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 12),
                     CustomText(

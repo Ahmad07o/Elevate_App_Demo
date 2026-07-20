@@ -6,8 +6,7 @@ import 'package:elevate_app/Pages/User_Screens/Company_Screens/Company_Search_us
 import 'package:flutter/material.dart';
 
 class PortfolioScreen extends StatefulWidget {
-  final String userName;
-  const PortfolioScreen({super.key, required this.userName});
+  const PortfolioScreen({super.key});
 
   @override
   State<PortfolioScreen> createState() => _PortfolioScreenState();
@@ -97,12 +96,16 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            ElevateHeader(
-              title: "${widget.userName.toUpperCase()}'S PORTFOLIO",
-              subTitle: "Showcasing technical abilities",
-              titleSize: 30,
-              subtitleSize: 15,
-              showBackButton: true,
+            Stack(
+              children: [
+                ElevateHeader(
+                  title: "MOIZ PORTFOLIO",
+                  subTitle: "Showcasing your proven technical abilities",
+                  titleSize: 25,
+                  subtitleSize: 20,
+                  showBackButton: true,
+                ),
+              ],
             ),
 
             Expanded(

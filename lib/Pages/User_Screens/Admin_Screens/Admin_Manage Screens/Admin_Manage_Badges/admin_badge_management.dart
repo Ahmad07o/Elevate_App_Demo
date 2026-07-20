@@ -29,7 +29,7 @@ class _AdminBadgesManagementState extends State<AdminBadgesManagement> {
   List<BadgeModel> visibleBadges = [];
 
   final List<String> badgeLevels = ["Bronze", "Silver", "Gold"];
-  final List<String> scoreRanges = ["50-60", "60-90", "90-100"];
+  final List<String> scoreRanges = ["50-74", "75-89", "90-100"];
 
   String selectedBadgeLevel = "Bronze";
   String? selectedScoreRange;

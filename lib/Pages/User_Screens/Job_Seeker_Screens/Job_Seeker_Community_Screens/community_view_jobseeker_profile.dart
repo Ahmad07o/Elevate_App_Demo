@@ -13,7 +13,8 @@ import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:elevate_app/Pages/User_Screens/Company_Screens/Company_Search_users_Screens/portfolio_screen.dart' as elevate_portfolio;
+import 'package:elevate_app/Pages/User_Screens/Company_Screens/Company_Search_users_Screens/portfolio_screen.dart'
+    as elevate_portfolio;
 
 class CommunityViewJobseekerProfile extends ConsumerStatefulWidget {
   final String jobSeekerID;
@@ -182,7 +183,8 @@ class CommunityViewJobseekerProfileState
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => elevate_portfolio.PortfolioScreen(userName: seeker!.name),
+        builder: (context) =>
+            elevate_portfolio.PortfolioScreen(),
       ),
     );
   }
@@ -228,7 +230,7 @@ class CommunityViewJobseekerProfileState
               ElevateHeader(
                 title: "User Digital Identity",
                 subTitle: "Account Control Center",
-                titleSize: 30,
+                titleSize: 25,
                 subtitleSize: 15,
                 showBackButton: true,
               ),

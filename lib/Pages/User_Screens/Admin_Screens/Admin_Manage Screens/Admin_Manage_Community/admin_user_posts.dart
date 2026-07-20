@@ -75,56 +75,59 @@ class _AdminUserPostsState extends State<AdminUserPosts> {
       backgroundColor: const Color(0xFFF3F3F3),
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
-        child: Column(
-          children: [
-            ElevateHeader(
-              title: widget.jobSeeker.name,
-              subTitle: "Posts",
-              titleSize: 32,
-              subtitleSize: 20,
-              showBackButton: true,
-            ),
-            Expanded(
-              child: isLoading
-                  ? const Center(
-                      child: CircularProgressIndicator(color: Colors.black),
-                    )
-                  : posts.isEmpty
-                  ? const Center(
-                      child: CustomText(
-                        text: "This user hasn't posted anything yet.",
-                        fontSize: 15,
-                        color: ElevateColor.gray,
-                        fontWeight: FontWeight.w500,
+        child: Padding(
+          padding: const EdgeInsets.all(30.0),
+          child: Column(
+            children: [
+              ElevateHeader(
+                title: widget.jobSeeker.name,
+                subTitle: "Posts",
+                titleSize: 32,
+                subtitleSize: 20,
+                showBackButton: true,
+              ),
+              Expanded(
+                child: isLoading
+                    ? const Center(
+                        child: CircularProgressIndicator(color: Colors.black),
+                      )
+                    : posts.isEmpty
+                    ? const Center(
+                        child: CustomText(
+                          text: "This user hasn't posted anything yet.",
+                          fontSize: 15,
+                          color: ElevateColor.gray,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      )
+                    : SingleChildScrollView(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Column(
+                          children: posts.map((post) {
+                            return AdminPostTile(
+                              title: post.title,
+                              text: post.content,
+                              commentCount: post.totalCommentCount,
+                              comments: const [],
+                              imageURL: post.authorProfilePic.isNotEmpty
+                                  ? post.authorProfilePic
+                                  : "lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg",
+                              name: post.authorName.isNotEmpty
+                                  ? post.authorName
+                                  : widget.jobSeeker.name,
+                              shortDescription:
+                                  widget.jobSeeker.experienceLevel.isNotEmpty
+                                  ? widget.jobSeeker.experienceLevel
+                                  : "Job Seeker",
+                              deleteonTap: () => deletePost(post),
+                              viewCommentonTap: () => openComments(post),
+                            );
+                          }).toList(),
+                        ),
                       ),
-                    )
-                  : SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      child: Column(
-                        children: posts.map((post) {
-                          return AdminPostTile(
-                            title: post.title,
-                            text: post.content,
-                            commentCount: post.totalCommentCount,
-                            comments: const [],
-                            imageURL: post.authorProfilePic.isNotEmpty
-                                ? post.authorProfilePic
-                                : "lib/Resources/Images/Profile_Images/ahtisham_Profile_image.jpg",
-                            name: post.authorName.isNotEmpty
-                                ? post.authorName
-                                : widget.jobSeeker.name,
-                            shortDescription:
-                                widget.jobSeeker.experienceLevel.isNotEmpty
-                                ? widget.jobSeeker.experienceLevel
-                                : "Job Seeker",
-                            deleteonTap: () => deletePost(post),
-                            viewCommentonTap: () => openComments(post),
-                          );
-                        }).toList(),
-                      ),
-                    ),
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ),
     );

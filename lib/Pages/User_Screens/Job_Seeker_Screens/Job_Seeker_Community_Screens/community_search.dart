@@ -22,12 +22,10 @@ class CommunitySearch extends ConsumerStatefulWidget {
   const CommunitySearch({super.key});
 
   @override
-  ConsumerState<CommunitySearch> createState() =>
-      CommunitySearchState();
+  ConsumerState<CommunitySearch> createState() => CommunitySearchState();
 }
 
-class CommunitySearchState
-    extends ConsumerState<CommunitySearch> {
+class CommunitySearchState extends ConsumerState<CommunitySearch> {
   final firebaseService = FirebaseService();
   final searchController = TextEditingController();
 
@@ -180,8 +178,8 @@ class CommunitySearchState
                   subtitleSize: 25,
                 ),
                 Positioned(
-                  top: 170,
-                  right: 120,
+                  top: 60,
+                  right: 20,
                   child: TexxtButton(
                     text: "Community",
                     width: 130,
@@ -216,7 +214,7 @@ class CommunitySearchState
                     CustomSearchBar(
                       hintText: "Search people & companies",
                       backgroundColor: ElevateColor.white,
-                      width: 380,
+                      width: double.infinity,
                       height: 60,
                       textSize: 15,
                       iconSize: 30,
@@ -224,14 +222,17 @@ class CommunitySearchState
                       onChanged: onSearchChanged,
                     ),
                     const SizedBox(height: 15),
-                    Row(
-                      children: [
-                        filterChip("All", BrowseFilter.all),
-                        const SizedBox(width: 10),
-                        filterChip("Job Seekers", BrowseFilter.jobSeekers),
-                        const SizedBox(width: 10),
-                        filterChip("Companies", BrowseFilter.companies),
-                      ],
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          filterChip("All", BrowseFilter.all),
+                          const SizedBox(width: 10),
+                          filterChip("Job Seekers", BrowseFilter.jobSeekers),
+                          const SizedBox(width: 10),
+                          filterChip("Companies", BrowseFilter.companies),
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 20),
                     if (isLoading)

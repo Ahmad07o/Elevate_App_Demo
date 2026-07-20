@@ -30,8 +30,8 @@ class AdminViewJobSeeker extends StatelessWidget {
                 ElevateHeader(
                   title: "User Digital Identity",
                   subTitle: "Account Control Center",
-                  titleSize: 40,
-                  subtitleSize: 25,
+                  titleSize: 35,
+                  subtitleSize: 15,
                   showBackButton: true,
                 ),
                 Padding(

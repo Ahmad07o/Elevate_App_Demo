@@ -140,7 +140,7 @@ class UserCommunityMycommunityScreenState
         CustomSearchBar(
           hintText: "Search Followers",
           backgroundColor: const Color.fromARGB(255, 235, 235, 235),
-          width: 380,
+          width: double.infinity,
           height: 60,
           textSize: 15,
           iconSize: 30,
@@ -149,14 +149,17 @@ class UserCommunityMycommunityScreenState
         ),
         const SizedBox(height: 15),
 
-        Row(
-          children: [
-            filterChip("All", CommunityFilter.all),
-            const SizedBox(width: 10),
-            filterChip("Job Seekers", CommunityFilter.jobSeekers),
-            const SizedBox(width: 10),
-            filterChip("Companies", CommunityFilter.companies),
-          ],
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              filterChip("All", CommunityFilter.all),
+              const SizedBox(width: 10),
+              filterChip("Job Seekers", CommunityFilter.jobSeekers),
+              const SizedBox(width: 10),
+              filterChip("Companies", CommunityFilter.companies),
+            ],
+          ),
         ),
         const SizedBox(height: 20),
 

@@ -3,6 +3,7 @@ import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
 import 'package:elevate_app/Custom_Widgets/Header/elevate_header.dart';
 import 'package:elevate_app/Custom_Widgets/Test_Fields/custom_Text_Field.dart';
 import 'package:elevate_app/Custom_Widgets/Text_background_box/custom_text_box.dart';
+import 'package:elevate_app/Pages/Login_Screens/login_screen.dart';
 import 'package:elevate_app/Pages/User_Screens/Admin_Screens/Admin_Profile_Screen/admin_forget_screen.dart';
 import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
 import 'package:flutter/material.dart';
@@ -38,8 +39,8 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
             ElevateHeader(
               title: "Your Info",
               subTitle: "Let’s Discover Yourself",
-              titleSize: 40,
-              subtitleSize: 25,
+              titleSize: 35,
+              subtitleSize: 15,
             ),
             Expanded(
               child: Padding(
@@ -120,12 +121,10 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                         textWeight: FontWeight.w400,
                         borderRadius: 50,
                         onTap: () {
-                          /* Navigator.pushReplacement(
+                          Navigator.pushReplacement(
                             context,
-                            MaterialPageRoute(
-                              builder: (context) => ,
-                            ),
-                          );*/
+                            MaterialPageRoute(builder: (context) => LoginScreen()),
+                          );
                         },
                       ),
                     ],

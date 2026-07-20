@@ -96,12 +96,16 @@ class _CompanyCheckUserPortfolioState extends State<CompanyCheckUserPortfolio> {
       body: SafeArea(
         child: Column(
           children: [
-            ElevateHeader(
-              title: "MOIZ PORTFOLIO",
-              subTitle: "Showcasing your proven technical abilities",
-              titleSize: 40,
-              subtitleSize: 25,
-              showBackButton: true,
+            Stack(
+              children: [
+                ElevateHeader(
+                  title: "MOIZ PORTFOLIO",
+                  subTitle: "Showcasing your proven technical abilities",
+                  titleSize: 25,
+                  subtitleSize: 20,
+                  showBackButton: true,
+                ),
+              ],
             ),
 
             Expanded(

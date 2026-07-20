@@ -24,12 +24,16 @@ class CompnayViewCompanyProfile extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                ElevateHeader(
-                  title: "Your Digital Identity",
-                  subTitle: "Account Control Center",
-                  titleSize: 40,
-                  subtitleSize: 25,
-                  showBackButton: true,
+                Stack(
+                  children: [
+                    ElevateHeader(
+                      title: "Your Digital Identity",
+                      subTitle: "Account Control Center",
+                      titleSize: 25,
+                      subtitleSize: 20,
+                      showBackButton: true,
+                    ),
+                  ],
                 ),
                 Padding(
                   padding: const EdgeInsets.only(left: 10.0, right: 20),
