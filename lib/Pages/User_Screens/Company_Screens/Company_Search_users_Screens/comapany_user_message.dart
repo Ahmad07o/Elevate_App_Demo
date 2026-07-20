@@ -87,24 +87,25 @@ class _ComapanyUserMessageState extends State<ComapanyUserMessage> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(left: 25, bottom: 50.0),
+              padding: const EdgeInsets.only(left: 25, bottom: 50.0, right: 12),
               child: Row(
                 children: [
-                  Container(
-                    width: 350,
-                    height: 50,
-                    decoration: BoxDecoration(
-                      color: const Color.fromARGB(255, 233, 233, 233),
-                      border: Border.all(color: const Color.fromARGB(255, 75, 75, 75),),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(10.0),
-                      child: CustomTextField(
-                        controller: messageController,
-                        hintText: "Type message...",
-                        cursorColor: Colors.black,
-                        underlineColor: Colors.transparent,
+                  Expanded(
+                    child: Container(
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: const Color.fromARGB(255, 233, 233, 233),
+                        border: Border.all(color: const Color.fromARGB(255, 75, 75, 75),),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: CustomTextField(
+                          controller: messageController,
+                          hintText: "Type message...",
+                          cursorColor: Colors.black,
+                          underlineColor: Colors.transparent,
+                        ),
                       ),
                     ),
                   ),

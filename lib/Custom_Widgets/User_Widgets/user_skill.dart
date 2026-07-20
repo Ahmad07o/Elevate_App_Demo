@@ -80,6 +80,11 @@ class UserSkill extends StatelessWidget {
             width: imageSize,
             height: imageSize,
             fit: BoxFit.contain,
+            errorBuilder: (_, __, ___) => Icon(
+              Icons.workspace_premium,
+              size: imageSize,
+              color: Colors.amber,
+            ),
           ),
 
           SizedBox(width: imageTextSpace.toDouble()),

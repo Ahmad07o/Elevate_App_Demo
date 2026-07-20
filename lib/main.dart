@@ -1,4 +1,4 @@
-import 'package:elevate_app/Pages/Login_Screens/login_screen.dart';
+import 'package:elevate_app/Pages/Splash_Screens/mainSplash.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter/services.dart';
@@ -31,6 +31,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: LoginScreen());
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: const Mainsplash(),
+    );
   }
 }

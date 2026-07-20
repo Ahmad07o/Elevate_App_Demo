@@ -105,7 +105,7 @@ class AuthNotifier extends ChangeNotifier {
   // In the mock, login resolves based on which dummy credentials match.
   // The UI passes email+password; we look them up in DummyData.
   // Fallback: if no exact match, we log in as the default job seeker.
-  Future<bool> login(String email, String password) async {
+  Future<bool> login(String email, String password, {String? selectedRole}) async {
     isLoading = true;
     errorMessage = null;
     successMessage = null;
@@ -113,56 +113,85 @@ class AuthNotifier extends ChangeNotifier {
 
     await Future.delayed(const Duration(milliseconds: 800));
 
-    // 1. Check admin
-    final matchAdmin = DummyData.admins.where(
-      (a) => a.email == email && a.password == password,
-    );
-    if (matchAdmin.isNotEmpty) {
-      admin = matchAdmin.first;
+    // Map selectedRole to database role string
+    String? targetRole;
+    if (selectedRole == 'Job Seeker') {
+      targetRole = 'JobSeeker';
+    } else if (selectedRole == 'Company') {
+      targetRole = 'Company';
+    } else if (selectedRole == 'Admin') {
+      targetRole = 'Admin';
+    }
+
+    // 1. If targetRole is Admin or empty/not specified, check admin credentials
+    if (targetRole == null || targetRole == 'Admin') {
+      final matchAdmin = DummyData.admins.where(
+        (a) => a.email == email && a.password == password,
+      );
+      if (matchAdmin.isNotEmpty) {
+        admin = matchAdmin.first;
+        userType = 'Admin';
+        MockSession.currentUserID = admin!.adminID;
+        MockSession.currentUserType = 'Admin';
+        successMessage = 'Welcome back, Admin!';
+        isLoading = false;
+        notifyListeners();
+        return true;
+      }
+    }
+
+    // 2. If targetRole is Company or empty/not specified, check company credentials
+    if (targetRole == null || targetRole == 'Company') {
+      final matchCompany = DummyData.companies.where(
+        (c) => c.email == email && c.password == password,
+      );
+      if (matchCompany.isNotEmpty) {
+        company = matchCompany.first;
+        userType = 'Company';
+        MockSession.currentUserID = company!.companyID;
+        MockSession.currentUserType = 'Company';
+        successMessage = 'Welcome back!';
+        isLoading = false;
+        notifyListeners();
+        return true;
+      }
+    }
+
+    // 3. If targetRole is JobSeeker or empty/not specified, check job seeker credentials
+    if (targetRole == null || targetRole == 'JobSeeker') {
+      final matchSeeker = DummyData.jobSeekers.where(
+        (s) => s.email == email && s.password == password,
+      );
+      if (matchSeeker.isNotEmpty) {
+        jobSeeker = matchSeeker.first;
+        userType = 'JobSeeker';
+        MockSession.currentUserID = jobSeeker!.jobSeekerID;
+        MockSession.currentUserType = 'JobSeeker';
+        successMessage = 'Welcome back!';
+        isLoading = false;
+        notifyListeners();
+        return true;
+      }
+    }
+
+    // 4. Fallback – accept any credentials and log in as default user of selected role
+    if (targetRole == 'Admin') {
+      admin = DummyData.admins.first;
       userType = 'Admin';
       MockSession.currentUserID = admin!.adminID;
       MockSession.currentUserType = 'Admin';
-      successMessage = 'Welcome back, Admin!';
-      isLoading = false;
-      notifyListeners();
-      return true;
-    }
-
-    // 2. Check company
-    final matchCompany = DummyData.companies.where(
-      (c) => c.email == email && c.password == password,
-    );
-    if (matchCompany.isNotEmpty) {
-      company = matchCompany.first;
+    } else if (targetRole == 'Company') {
+      company = DummyData.companies.first;
       userType = 'Company';
       MockSession.currentUserID = company!.companyID;
       MockSession.currentUserType = 'Company';
-      successMessage = 'Welcome back!';
-      isLoading = false;
-      notifyListeners();
-      return true;
-    }
-
-    // 3. Check job seeker
-    final matchSeeker = DummyData.jobSeekers.where(
-      (s) => s.email == email && s.password == password,
-    );
-    if (matchSeeker.isNotEmpty) {
-      jobSeeker = matchSeeker.first;
+    } else {
+      jobSeeker = DummyData.jobSeekers.first;
       userType = 'JobSeeker';
       MockSession.currentUserID = jobSeeker!.jobSeekerID;
       MockSession.currentUserType = 'JobSeeker';
-      successMessage = 'Welcome back!';
-      isLoading = false;
-      notifyListeners();
-      return true;
     }
 
-    // 4. Fallback – accept any credentials and log in as default job seeker
-    jobSeeker = DummyData.jobSeekers.first;
-    userType = 'JobSeeker';
-    MockSession.currentUserID = jobSeeker!.jobSeekerID;
-    MockSession.currentUserType = 'JobSeeker';
     successMessage = 'Welcome back!';
     isLoading = false;
     notifyListeners();

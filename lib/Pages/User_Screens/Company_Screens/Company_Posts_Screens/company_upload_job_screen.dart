@@ -112,25 +112,9 @@ class _CompanyUploadJobScreenState extends State<CompanyUploadJobScreen> {
                 ElevateHeader(
                   title: "CREATING BEST",
                   subTitle: "Oppoptunity For Others",
-                  titleSize: 40,
-                  subtitleSize: 25,
-                ),
-                Positioned(
-                  top: 170,
-                  right: 120,
-                  child: TexxtButton(
-                    text: "Back",
-                    width: 120,
-                    height: 50,
-                    textSize: 12,
-                    textWeight: FontWeight.w500,
-                    textColor: const Color.fromARGB(255, 255, 255, 255),
-                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-                    borderColor: const Color(0xFF8B8B8B),
-                    borderRadius: 80,
-                    borderWidth: 1,
-                    onTap: () => Navigator.pop(context),
-                  ),
+                  titleSize: 25,
+                  subtitleSize: 20,
+                  showBackButton: true,
                 ),
               ],
             ),
@@ -209,7 +193,7 @@ class _CompanyUploadJobScreenState extends State<CompanyUploadJobScreen> {
                             hintText: "Full Time",
                             items: jobTypeoptions,
                             value: jobTypeselectedValue,
-                            width: 200,
+                            width: 130,
                             borderWidth: 0,
                             backgroundColor: const Color.fromARGB(
                               255,
@@ -240,7 +224,7 @@ class _CompanyUploadJobScreenState extends State<CompanyUploadJobScreen> {
                             hintText: "Remote",
                             items: workModeoptions,
                             value: workModeselectedValue,
-                            width: 200,
+                            width: 130,
                             borderWidth: 0,
                             backgroundColor: const Color.fromARGB(
                               255,
@@ -271,7 +255,7 @@ class _CompanyUploadJobScreenState extends State<CompanyUploadJobScreen> {
                             hintText: "Pure",
                             items: testRequiredoptions,
                             value: testRequiredselectedValue,
-                            width: 200,
+                            width: 130,
                             borderWidth: 0,
                             backgroundColor: const Color.fromARGB(
                               255,
@@ -302,7 +286,7 @@ class _CompanyUploadJobScreenState extends State<CompanyUploadJobScreen> {
                             hintText: "Level-1",
                             items: skillBadgeoptions,
                             value: skillBadgeselectedValue,
-                            width: 200,
+                            width: 130,
                             borderWidth: 0,
                             backgroundColor: const Color.fromARGB(
                               255,
@@ -327,12 +311,40 @@ class _CompanyUploadJobScreenState extends State<CompanyUploadJobScreen> {
                         textWeight: FontWeight.w400,
                         borderRadius: 50,
                         onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => CompanyPostedJobsScreen(),
+                          if (jobTitleController.text.trim().isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Please enter a job title'),
+                              ),
+                            );
+                            return;
+                          }
+
+                          final titleText = jobTitleController.text.trim();
+                          final newJob = {
+                            'initials': titleText.isNotEmpty
+                                ? titleText.substring(0, 1).toUpperCase()
+                                : 'TN',
+                            'title': titleText,
+                            'company': 'TechNova Inc.',
+                            'location': workModeselectedValue ?? 'Remote',
+                            'tags': [
+                              jobTypeselectedValue ?? 'Full Time',
+                              workModeselectedValue ?? 'Remote',
+                              salaryController.text.isNotEmpty
+                                  ? '${salaryController.text.trim()}/mon'
+                                  : '1000/mon',
+                            ],
+                          };
+
+                          CompanyPostedJobsScreen.addJob(newJob);
+
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Opportunity posted successfully!'),
                             ),
                           );
+                          Navigator.pop(context);
                         },
                       ),
                     ],

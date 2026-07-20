@@ -59,25 +59,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ElevateHeader(
                   title: "Sign in to your",
                   subTitle: "Account",
-                  titleSize: 40,
+                  titleSize: 20,
                   subtitleSize: 25,
-                ),
-                Positioned(
-                  top: 170,
-                  right: 120,
-                  child: TexxtButton(
-                    text: "Back",
-                    width: 120,
-                    height: 50,
-                    textSize: 12,
-                    textWeight: FontWeight.w500,
-                    textColor: const Color.fromARGB(255, 255, 255, 255),
-                    backgroundColor: const Color.fromARGB(224, 114, 114, 114),
-                    borderColor: const Color(0xFF8B8B8B),
-                    borderRadius: 80,
-                    borderWidth: 1,
-                    onTap: () => Navigator.pop(context),
-                  ),
+                  showBackButton: true,
                 ),
               ],
             ),
@@ -289,6 +273,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     .login(
                                       emailController.text.trim(),
                                       passwordController.text.trim(),
+                                      selectedRole: selectedRole,
                                     );
 
                                 if (!success) {
@@ -342,24 +327,27 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               },
                       ),
 
-                      SizedBox(height: 20),
-                      TexxtButton(
-                        text: "Signup",
-                        textSize: 13,
-                        textColor: Colors.black,
-                        textWeight: FontWeight.w500,
-                        textAlign: TextAlign.center,
-                        backgroundColor: Colors.white,
-                        borderColor: Colors.black,
-                        borderRadius: 30,
-                        borderWidth: 1,
-                        height: 50,
-                        onTap: () {
-                          Navigator.pushReplacement(
-                            context,
-                            SlideLeftRoute(page: SignUpScreen()),
-                          );
-                        },
+                      SizedBox(height: 15),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: TexxtButton(
+                          text: "Signup",
+                          textSize: 13,
+                          textColor: Colors.black,
+                          textWeight: FontWeight.w500,
+                          textAlign: TextAlign.center,
+                          backgroundColor: Colors.white,
+                          borderColor: Colors.black,
+                          borderRadius: 30,
+                          borderWidth: 1,
+                          height: 50,
+                          onTap: () {
+                            Navigator.pushReplacement(
+                              context,
+                              SlideLeftRoute(page: SignUpScreen()),
+                            );
+                          },
+                        ),
                       ),
                     ],
                   ),

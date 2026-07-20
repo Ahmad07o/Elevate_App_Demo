@@ -1,7 +1,7 @@
 import 'package:elevate_app/Custom_Widgets/Search_Bar/custom_search_bar.dart';
 import 'package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart';
 import 'package:elevate_app/Custom_Widgets/Text/icon_text.dart';
-import 'package:elevate_app/Custom_Widgets/Tiles/short_description_round_circle_icon_tile.dart';
+import 'package:elevate_app/Custom_Widgets/Tiles/experience_white_black_full.dart';
 import 'package:elevate_app/Pages/User_Screens/Company_Screens/Company_Search_Company/Compnay_View_Company_Profile.dart';
 import 'package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart';
 
@@ -62,23 +62,18 @@ class CompanySearchCompany extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      ShortDescriptionRoundCircleIconTile(
-                        height: 80,
-                        width: 330,
-                        backgroundColor: ElevateColor.white,
-                        borderRadius: 20,
+                      ExperienceWhiteBlackFull(
+                        tileHeight: 110,
                         imageURL:
                             'lib/Resources/Images/Profile_Images/Company_Logo.jpg',
                         name: 'TechNova Inc.',
                         shortDescription: 'FinTech',
-                        iconData: Icons.arrow_forward,
+                        experience: 'New York, USA',
+                        iconData: Icons.arrow_outward,
                         iconSize: 24,
                         iconColor: Colors.white,
-                        circleSize: 50,
+                        circleSize: 40,
                         circleColor: ElevateColor.lightgray,
-                        borderWidth: 2,
-                        borderColor: ElevateColor.lightgray,
-
                         onTap: () {
                           Navigator.push(
                             context,
@@ -90,23 +85,18 @@ class CompanySearchCompany extends StatelessWidget {
                       ),
                       SizedBox(height: 5),
 
-                      ShortDescriptionRoundCircleIconTile(
-                        height: 80,
-                        width: 330,
-                        backgroundColor: ElevateColor.white,
-                        borderRadius: 20,
+                      ExperienceWhiteBlackFull(
+                        tileHeight: 110,
                         imageURL:
                             'lib/Resources/Images/Profile_Images/Company_Logo.jpg',
                         name: 'TechNova Inc.',
                         shortDescription: 'FinTech',
-                        iconData: Icons.arrow_forward,
+                        experience: 'New York, USA',
+                        iconData: Icons.arrow_outward,
                         iconSize: 24,
                         iconColor: Colors.white,
-                        circleSize: 50,
+                        circleSize: 40,
                         circleColor: ElevateColor.lightgray,
-                        borderWidth: 2,
-                        borderColor: ElevateColor.lightgray,
-
                         onTap: () {
                           Navigator.push(
                             context,
@@ -117,23 +107,18 @@ class CompanySearchCompany extends StatelessWidget {
                         },
                       ),
                       SizedBox(height: 5),
-                      ShortDescriptionRoundCircleIconTile(
-                        height: 80,
-                        width: 330,
-                        backgroundColor: ElevateColor.white,
-                        borderRadius: 20,
+                      ExperienceWhiteBlackFull(
+                        tileHeight: 110,
                         imageURL:
                             'lib/Resources/Images/Profile_Images/Company_Logo.jpg',
                         name: 'TechNova Inc.',
                         shortDescription: 'FinTech',
-                        iconData: Icons.arrow_forward,
+                        experience: 'New York, USA',
+                        iconData: Icons.arrow_outward,
                         iconSize: 24,
                         iconColor: Colors.white,
-                        circleSize: 50,
+                        circleSize: 40,
                         circleColor: ElevateColor.lightgray,
-                        borderWidth: 2,
-                        borderColor: ElevateColor.lightgray,
-
                         onTap: () {
                           Navigator.push(
                             context,
@@ -144,23 +129,18 @@ class CompanySearchCompany extends StatelessWidget {
                         },
                       ),
                       SizedBox(height: 5),
-                      ShortDescriptionRoundCircleIconTile(
-                        height: 80,
-                        width: 330,
-                        backgroundColor: ElevateColor.white,
-                        borderRadius: 20,
+                      ExperienceWhiteBlackFull(
+                        tileHeight: 110,
                         imageURL:
                             'lib/Resources/Images/Profile_Images/Company_Logo.jpg',
                         name: 'TechNova Inc.',
                         shortDescription: 'FinTech',
-                        iconData: Icons.arrow_forward,
+                        experience: 'New York, USA',
+                        iconData: Icons.arrow_outward,
                         iconSize: 24,
                         iconColor: Colors.white,
-                        circleSize: 50,
+                        circleSize: 40,
                         circleColor: ElevateColor.lightgray,
-                        borderWidth: 2,
-                        borderColor: ElevateColor.lightgray,
-
                         onTap: () {
                           Navigator.push(
                             context,
