@@ -283,29 +283,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 }
 
                                 if (selectedRole == 'Job Seeker') {
-                                  Navigator.pushReplacement(
-                                    context,
+                                  Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
                                     MaterialPageRoute(
                                       builder: (_) => JobSeekerBottomNavigation(
                                         niche: 'Flutter Developer',
                                         experience: '2 Year',
                                       ),
                                     ),
+                                    (route) => false,
                                   );
                                 } else if (selectedRole == 'Company') {
-                                  Navigator.pushReplacement(
-                                    context,
+                                  Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
                                     MaterialPageRoute(
                                       builder: (_) => CompanyBottomNavigation(),
                                     ),
+                                    (route) => false,
                                   );
                                 } else if (selectedRole == 'Admin') {
-                                  Navigator.pushReplacement(
-                                    context,
+                                  Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
                                     MaterialPageRoute(
                                       builder: (_) =>
                                           const AdminBottomNavigation(),
                                     ),
+                                    (route) => false,
                                   );
                                 } else {
                                   ScaffoldMessenger.of(context).showSnackBar(

@@ -121,11 +121,11 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                         textWeight: FontWeight.w400,
                         borderRadius: 50,
                         onTap: () {
-                          Navigator.pushReplacement(
-                            context,
+                          Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
                             MaterialPageRoute(
-                              builder: (context) => LoginScreen(),
+                              builder: (context) => const LoginScreen(),
                             ),
+                            (route) => false,
                           );
                         },
                       ),

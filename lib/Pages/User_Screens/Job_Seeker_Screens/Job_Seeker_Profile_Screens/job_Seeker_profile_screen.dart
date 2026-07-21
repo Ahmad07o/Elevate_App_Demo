@@ -44,12 +44,9 @@ class _JobSeekerProfileScreenState extends State<JobSeekerProfileScreen> {
 
   // ── Logout ────────────────────────────────────────────────────
   void _handleLogout() {
-    // TODO: hook up real sign-out logic here (e.g. authProvider.notifier.logout())
-    // if/when this screen is wired up to your auth provider.
-
-    Navigator.pushReplacement(
-      context,
+    Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const LoginScreen()),
+      (route) => false,
     );
   }
 
