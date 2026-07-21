@@ -961,6 +961,14 @@ class DummyData {
       position: 'Senior Developer',
       employeeStatus: 'Active',
     ),
+    // Extra entry so js_001 can demo the review submission flow
+    CompanyEmployeeModel(
+      employeeID: 'emp_003',
+      jobSeekerID: 'js_001',
+      companyID: 'company_002',
+      position: 'React Developer (Contract)',
+      employeeStatus: 'Terminated',
+    ),
   ];
 
   // ── Applications ──────────────────────────────────────────────
