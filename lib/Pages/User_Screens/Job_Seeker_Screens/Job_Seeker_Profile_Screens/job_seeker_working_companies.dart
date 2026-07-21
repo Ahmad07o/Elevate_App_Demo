@@ -42,12 +42,15 @@ class JobSeekerWorkingCompanies extends StatelessWidget {
                   ? _buildEmpty()
                   : ListView.builder(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 20),
+                        horizontal: 20,
+                        vertical: 20,
+                      ),
                       itemCount: myEmployments.length,
                       itemBuilder: (context, index) {
                         final emp = myEmployments[index];
-                        final CompanyModel? company =
-                            DummyData.findCompany(emp.companyID);
+                        final CompanyModel? company = DummyData.findCompany(
+                          emp.companyID,
+                        );
                         return _CompanyEmploymentCard(
                           emp: emp,
                           company: company,
@@ -73,8 +76,11 @@ class JobSeekerWorkingCompanies extends StatelessWidget {
               shape: BoxShape.circle,
               color: const Color(0xFFF0F0F0),
             ),
-            child: const Icon(Icons.business_outlined,
-                size: 44, color: Color(0xFF9E9E9E)),
+            child: const Icon(
+              Icons.business_outlined,
+              size: 44,
+              color: Color(0xFF9E9E9E),
+            ),
           ),
           const SizedBox(height: 20),
           CustomText(
@@ -132,6 +138,7 @@ class _CompanyEmploymentCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // ── Company Logo ─────────────────────────────────
             _buildLogo(logoPath),
@@ -148,6 +155,8 @@ class _CompanyEmploymentCard extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                     color: ElevateColor.gray,
                     lineHeight: 1.2,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 3),
                   CustomText(
@@ -156,18 +165,24 @@ class _CompanyEmploymentCard extends StatelessWidget {
                     color: ElevateColor.whitegray,
                     fontWeight: FontWeight.w500,
                     lineHeight: 1.3,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   if (industry.isNotEmpty || location.isNotEmpty) ...[
                     const SizedBox(height: 4),
                     Row(
                       children: [
                         if (industry.isNotEmpty)
-                          _InfoChip(label: industry),
+                          Flexible(child: _InfoChip(label: industry)),
                         if (industry.isNotEmpty && location.isNotEmpty)
                           const SizedBox(width: 6),
                         if (location.isNotEmpty)
-                          _InfoChip(
-                              label: location, icon: Icons.location_on_outlined),
+                          Flexible(
+                            child: _InfoChip(
+                              label: location,
+                              icon: Icons.location_on_outlined,
+                            ),
+                          ),
                       ],
                     ),
                   ],
@@ -178,7 +193,9 @@ class _CompanyEmploymentCard extends StatelessWidget {
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: isActive
                               ? const Color(0xFFE8F5E9)
@@ -186,6 +203,7 @@ class _CompanyEmploymentCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Row(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             Container(
                               width: 7,
@@ -215,6 +233,8 @@ class _CompanyEmploymentCard extends StatelessWidget {
                 ],
               ),
             ),
+
+            const SizedBox(width: 8),
 
             // ── Arrow → Review ────────────────────────────────
             GestureDetector(
@@ -259,8 +279,11 @@ class _CompanyEmploymentCard extends StatelessWidget {
         shape: BoxShape.circle,
         color: const Color(0xFFE8E8E8),
       ),
-      child:
-          const Icon(Icons.business_outlined, size: 26, color: Colors.black54),
+      child: const Icon(
+        Icons.business_outlined,
+        size: 26,
+        color: Colors.black54,
+      ),
     );
 
     if (path.isEmpty) return fallback;
@@ -293,11 +316,15 @@ class _InfoChip extends StatelessWidget {
           Icon(icon, size: 11, color: ElevateColor.whitegray),
           const SizedBox(width: 2),
         ],
-        CustomText(
-          text: label,
-          fontSize: 11,
-          color: ElevateColor.whitegray,
-          lineHeight: 1.0,
+        Flexible(
+          child: CustomText(
+            text: label,
+            fontSize: 11,
+            color: ElevateColor.whitegray,
+            lineHeight: 1.0,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ],
     );

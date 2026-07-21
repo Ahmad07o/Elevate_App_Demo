@@ -40,7 +40,7 @@ class DummyData {
   static final List<JobSeekerModel> jobSeekers = [
     JobSeekerModel(
       jobSeekerID: 'js_001',
-      name: 'Ahtisham Ahmed',
+      name: 'Ahtisham Arshad',
       email: 'ahtisham@gmail.com',
       password: '123456',
       profilePic:

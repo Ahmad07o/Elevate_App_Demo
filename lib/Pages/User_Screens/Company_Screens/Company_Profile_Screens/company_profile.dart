@@ -5,6 +5,7 @@ import "package:elevate_app/Custom_Widgets/Text/custom_text.dart";
 import "package:elevate_app/Custom_Widgets/Text/icon_text.dart";
 import "package:elevate_app/Custom_Widgets/User_Widgets/user_description.dart";
 import "package:elevate_app/Custom_Widgets/User_Widgets/user_socialMedia.dart";
+import "package:elevate_app/Pages/Login_Screens/Login_Screen.dart";
 import "package:elevate_app/Pages/User_Screens/Company_Screens/Company_Profile_Screens/update_company_profile.dart";
 import "package:elevate_app/Resources/Colors/Solid_Colors/solid_colors.dart";
 import "package:flutter/material.dart";
@@ -12,6 +13,17 @@ import 'package:flutter/services.dart';
 
 class CompanyProfile extends StatelessWidget {
   const CompanyProfile({super.key});
+
+  // ── Logout ────────────────────────────────────────────────────
+  void _handleLogout(BuildContext context) {
+    // TODO: hook up real sign-out logic here (e.g. authProvider.notifier.logout())
+    // if/when this screen is wired up to your auth provider.
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => const LoginScreen()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +44,6 @@ class CompanyProfile extends StatelessWidget {
                       subTitle: "Account Control Center",
                       titleSize: 25,
                       subtitleSize: 20,
-                      showBackButton: true,
                     ),
                   ],
                 ),
@@ -175,6 +186,23 @@ class CompanyProfile extends StatelessWidget {
                             fontWeight: FontWeight.w400,
                             textAlign: TextAlign.left,
                             lineHeight: 1.2,
+                          ),
+
+                          SizedBox(height: 40),
+
+                          // ── Log Out ─────────────────────────────
+                          TexxtButton(
+                            text: "Log Out",
+                            textSize: 13,
+                            textColor: Colors.black,
+                            textWeight: FontWeight.w500,
+                            textAlign: TextAlign.center,
+                            backgroundColor: Colors.white,
+                            borderColor: Colors.black,
+                            borderRadius: 30,
+                            borderWidth: 1,
+                            height: 50,
+                            onTap: () => _handleLogout(context),
                           ),
                         ],
                       ),

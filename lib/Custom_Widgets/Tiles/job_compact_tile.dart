@@ -26,7 +26,7 @@ class JobCompactTile extends StatelessWidget {
     List<String> tags = [if (isRemote) "Remote", jobType, salary];
 
     return SizedBox(
-      height: 95,
+      height: 100, // increased from 95 to give a bit of breathing room
       child: Container(
         decoration: BoxDecoration(
           color: const Color(0xFFF7F7F7),
@@ -47,9 +47,11 @@ class JobCompactTile extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 24,
-                    vertical: 10,
+                    vertical: 8, // reduced from 10
                   ),
                   child: Column(
+                    mainAxisSize:
+                        MainAxisSize.min, // let column size to content
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -74,8 +76,7 @@ class JobCompactTile extends StatelessWidget {
                         color: Color(0xFF8C8C8C),
                       ),
 
-                      const SizedBox(height: 8),
-
+                      const SizedBox(height: 6), // reduced from 8
                       /// TAGS
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,

@@ -1,11 +1,13 @@
 import "package:elevate_app/Animation/slide_left_route.dart";
 import "package:elevate_app/Custom_Widgets/Buttons/icon_text_button.dart";
+import "package:elevate_app/Custom_Widgets/Buttons/texxt_button.dart";
 import "package:elevate_app/Custom_Widgets/Header/elevate_header.dart";
 import "package:elevate_app/Custom_Widgets/Text/custom_text.dart";
 import "package:elevate_app/Custom_Widgets/User_Widgets/user_description.dart";
 import "package:elevate_app/Custom_Widgets/User_Widgets/user_education.dart";
 import "package:elevate_app/Custom_Widgets/User_Widgets/user_socialMedia.dart";
 import "package:elevate_app/Custom_Widgets/User_Widgets/user_work.dart";
+import "package:elevate_app/Pages/Login_Screens/Login_Screen.dart";
 import "package:elevate_app/Pages/User_Screens/Job_Seeker_Screens/Job_Seeker_Profile_Screens/job_seeker_follow_requests.dart";
 import "package:elevate_app/Pages/User_Screens/Job_Seeker_Screens/Job_Seeker_Profile_Screens/job_seeker_working_companies.dart";
 import "package:elevate_app/Pages/User_Screens/Job_Seeker_Screens/Job_Seeker_Profile_Screens/job_seeker_update_profile.dart";
@@ -38,6 +40,17 @@ class _JobSeekerProfileScreenState extends State<JobSeekerProfileScreen> {
   void _loadUser() {
     final user = DummyData.findJobSeeker(MockSession.currentUserID);
     if (mounted) setState(() => _jobSeeker = user);
+  }
+
+  // ── Logout ────────────────────────────────────────────────────
+  void _handleLogout() {
+    // TODO: hook up real sign-out logic here (e.g. authProvider.notifier.logout())
+    // if/when this screen is wired up to your auth provider.
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => const LoginScreen()),
+    );
   }
 
   @override
@@ -306,6 +319,23 @@ class _JobSeekerProfileScreenState extends State<JobSeekerProfileScreen> {
                           ],
                         ],
                       ),
+
+                    const SizedBox(height: 40),
+
+                    // ── Log Out ────────────────────────────────
+                    TexxtButton(
+                      text: "Log Out",
+                      textSize: 13,
+                      textColor: Colors.black,
+                      textWeight: FontWeight.w500,
+                      textAlign: TextAlign.center,
+                      backgroundColor: Colors.white,
+                      borderColor: Colors.black,
+                      borderRadius: 30,
+                      borderWidth: 1,
+                      height: 50,
+                      onTap: _handleLogout,
+                    ),
                   ],
                 ),
               ),

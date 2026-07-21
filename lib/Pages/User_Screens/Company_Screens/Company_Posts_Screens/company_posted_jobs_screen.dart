@@ -92,7 +92,6 @@ class _CompanyPostedJobsScreenState extends State<CompanyPostedJobsScreen> {
             subTitle: "Manage your job listings",
             titleSize: 25,
             subtitleSize: 14,
-            showBackButton: true,
           ),
           Expanded(
             child: Padding(
@@ -103,37 +102,37 @@ class _CompanyPostedJobsScreenState extends State<CompanyPostedJobsScreen> {
                   const SizedBox(height: 18),
                   _searchBar(),
 
-              const SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Posted Jobs',
-                  style: TextStyle(
-                    color: ElevateColor.gray,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Posted Jobs',
+                      style: TextStyle(
+                        color: ElevateColor.gray,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
-                ),
-              ),
 
-              const SizedBox(height: 16),
+                  const SizedBox(height: 16),
 
-              Expanded(
-                child: ListView.separated(
-                  padding: const EdgeInsets.only(bottom: 30),
+                  Expanded(
+                    child: ListView.separated(
+                      padding: const EdgeInsets.only(bottom: 30),
 
-                  itemCount: _filteredJobs.length,
+                      itemCount: _filteredJobs.length,
 
-                  separatorBuilder: (_, __) => const SizedBox(height: 14),
+                      separatorBuilder: (_, __) => const SizedBox(height: 14),
 
-                  itemBuilder: (_, index) {
-                    final job = _filteredJobs[index];
+                      itemBuilder: (_, index) {
+                        final job = _filteredJobs[index];
 
-                    return _jobCard(job);
-                  },
-                ),
-              ),
+                        return _jobCard(job);
+                      },
+                    ),
+                  ),
                 ],
               ),
             ),
